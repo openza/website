@@ -3,20 +3,24 @@ title: Command line
 description: Use the Openza command-line interface on the same tasks as the app.
 ---
 
-The Snap includes a command-line interface that works on the same task database as the desktop app.
+The Linux packages (`.deb`, `.rpm`, and Snap) include a command-line interface that works on the same task database as the desktop app.
+
+On `.deb` and `.rpm` installs, run `openza` directly:
 
 ```bash
-openza-tasks.openza status
-openza-tasks.openza task list
-openza-tasks.openza task add "Prepare release notes" --priority high --label release
-openza-tasks.openza task complete TASK_ID
+openza status
+openza task list
+openza task add "Prepare release notes" --priority high --label release
+openza task complete TASK_ID
 ```
 
-To type `openza` instead, add an alias:
+On Snap installs, run `openza-tasks.openza`, or add an alias so you can type `openza`:
 
 ```bash
 sudo snap alias openza-tasks.openza openza
 ```
+
+If both a `.deb`/`.rpm` package and the Snap are installed, `/usr/bin/openza` takes precedence on `PATH` even with a Snap alias; run `openza-tasks.openza` explicitly to target the Snap's database.
 
 ## Commands
 

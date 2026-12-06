@@ -78,8 +78,12 @@ test('home and product pages have no inline JavaScript', async () => {
 
 test('product pages show platform downloads and link features to their guides', async () => {
 	const tasks = await readFile(dist + 'tasks/index.html', 'utf8');
+	assert.match(tasks, /class="platform">Linux \(\.deb\)</);
+	assert.match(tasks, /class="platform">Linux \(\.rpm\)</);
 	assert.match(tasks, /class="platform">Linux</);
 	assert.match(tasks, /class="platform">Windows</);
+	assert.match(tasks, /href="https:\/\/github\.com\/openza\/tasks\/releases\/download\/v[^"]+\.deb"/);
+	assert.match(tasks, /href="https:\/\/github\.com\/openza\/tasks\/releases\/download\/v[^"]+\.rpm"/);
 	assert.match(tasks, /href="\/docs\/tasks\/personal-cloud\/"[\s\S]*?Preview/);
 	for (const app of ['reader', 'flow']) {
 		const html = await readFile(dist + app + '/index.html', 'utf8');

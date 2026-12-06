@@ -7,41 +7,92 @@ import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
 
 ## Linux
 
-Openza Tasks is published as a strictly confined Snap on the [Snap Store](https://snapcraft.io/openza-tasks).
+Openza Tasks is available for **64-bit Intel/AMD (`amd64` / `x86_64`)** Linux systems as native `.deb` and `.rpm` packages with automatic updates from `packages.openza.org`, or as a Snap from the [Snap Store](https://snapcraft.io/openza-tasks).
+
+### .deb (Debian, Ubuntu)
+
+For 64-bit Intel/AMD (`amd64`) Debian, Ubuntu, and derivative distributions, download [`openza-tasks_1.7.2_amd64.deb`](https://github.com/openza/tasks/releases/download/v1.7.2/openza-tasks_1.7.2_amd64.deb) and its checksum [`openza-tasks_1.7.2_amd64.deb.sha256`](https://github.com/openza/tasks/releases/download/v1.7.2/openza-tasks_1.7.2_amd64.deb.sha256) from the [GitHub v1.7.2 release](https://github.com/openza/tasks/releases/tag/v1.7.2).
+
+Verify the checksum and install:
+
+```bash
+sha256sum --check openza-tasks_1.7.2_amd64.deb.sha256
+sudo apt install ./openza-tasks_1.7.2_amd64.deb
+```
+
+Installing the `.deb` automatically registers the signed APT repository at `https://packages.openza.org` so future updates arrive through your normal system updater (`apt upgrade` or your desktop software manager). The signing key is published at [`https://packages.openza.org/openza-tasks.asc`](https://packages.openza.org/openza-tasks.asc) with fingerprint `3B845FFF9828514EAE9F9C0A7827BC53011F051E`.
+
+To install without adding the `packages.openza.org` repository:
+
+```bash
+sudo OPENZA_SKIP_REPO_SETUP=1 apt install ./openza-tasks_1.7.2_amd64.deb
+```
+
+### .rpm (Fedora, RHEL)
+
+For 64-bit Intel/AMD (`x86_64`) Fedora, RHEL, and compatible RPM distributions, download [`openza-tasks-1.7.2-1.x86_64.rpm`](https://github.com/openza/tasks/releases/download/v1.7.2/openza-tasks-1.7.2-1.x86_64.rpm) and its checksum [`openza-tasks-1.7.2-1.x86_64.rpm.sha256`](https://github.com/openza/tasks/releases/download/v1.7.2/openza-tasks-1.7.2-1.x86_64.rpm.sha256) from the [GitHub v1.7.2 release](https://github.com/openza/tasks/releases/tag/v1.7.2).
+
+Verify the checksum and install:
+
+```bash
+sha256sum --check openza-tasks-1.7.2-1.x86_64.rpm.sha256
+sudo dnf install ./openza-tasks-1.7.2-1.x86_64.rpm
+```
+
+Installing the `.rpm` automatically registers the signed RPM repository at `https://packages.openza.org` so future updates arrive through `dnf upgrade` or your desktop software manager. The signing key is published at [`https://packages.openza.org/openza-tasks.asc`](https://packages.openza.org/openza-tasks.asc) with fingerprint `3B845FFF9828514EAE9F9C0A7827BC53011F051E`.
+
+To install without adding the `packages.openza.org` repository:
+
+```bash
+sudo OPENZA_SKIP_REPO_SETUP=1 dnf install ./openza-tasks-1.7.2-1.x86_64.rpm
+```
+
+### Snap
+
+Openza Tasks is also published as a strictly confined 64-bit Intel/AMD Snap on the [Snap Store](https://snapcraft.io/openza-tasks).
 
 <Tabs>
 	<TabItem label="Stable">
 		```bash
 		sudo snap install openza-tasks
 		```
-		The stable channel has version 1.1.0.
+		The stable channel receives tested releases and updates automatically.
 	</TabItem>
 	<TabItem label="Edge (preview)">
 		```bash
 		sudo snap install openza-tasks --edge
 		```
-		Version 1.2.0 is tested on the edge channel first. It adds the [Personal Cloud preview](/docs/tasks/personal-cloud/).
+		Newer builds are tested on the edge channel first, including the [Personal Cloud preview](/docs/tasks/personal-cloud/).
 	</TabItem>
 </Tabs>
 
+#### Installing a downloaded Snap file
+
+The [GitHub v1.7.2 release](https://github.com/openza/tasks/releases/tag/v1.7.2) also includes a `.snap` file and its checksum as a fallback. Verify it before installing:
+
+```bash
+sha256sum --check openza-tasks_1.7.2_amd64.snap.sha256
+sudo snap install ./openza-tasks_1.7.2_amd64.snap --dangerous
+```
+
+`--dangerous` is needed because the file is installed without a Snap Store signature. A locally installed Snap does not receive Store updates, so prefer the Snap Store or the `.deb`/`.rpm` packages when you can.
+
+### Starting the app and data locations
+
 Open **Openza Tasks** from your applications menu. You can start adding tasks right away; no account is needed.
 
-Snaps update automatically. Your tasks, settings, and restore points are kept in the Snap's shared data folder, so they stay in place across updates.
+The `.deb`/`.rpm` packages and the Snap can be installed side by side and keep separate local data folders:
+
+- **`.deb` / `.rpm`:** `~/.local/share/Openza/Tasks`
+- **Snap:** the Snap's shared data folder (`~/snap/openza-tasks/common`)
+
+You can move tasks between them with [Personal Cloud](/docs/tasks/personal-cloud/) or [Backup and recovery](/docs/tasks/backup/). Because both Production installs share the same desktop Secret Service keyring, keep only one install paired to a given Personal Cloud instance at a time on the same user session (pairing a second install replaces the stored device credential for that cloud).
+
+Removing the `.deb` or `.rpm` package keeps your local task data in place. Removing the Snap removes its data folder (Snap keeps a temporary snapshot for 31 days unless you pass `--purge`), so export a backup first if you plan to remove the Snap.
 
 <Aside type="note" title="Signing in to connected apps">
 Openza Tasks keeps tokens and passphrases in your desktop's keyring through the Secret Service. Make sure your desktop session has a keyring available before you connect Todoist, Microsoft To Do, GitHub, or OneDrive.
 </Aside>
-
-### Installing from a downloaded file
-
-The [GitHub v1.1.0 release](https://github.com/openza/tasks/releases/tag/v1.1.0) includes a `.snap` file and its checksum as a fallback. Verify it before installing:
-
-```bash
-sha256sum --check openza-tasks_1.1.0_amd64.snap.sha256
-sudo snap install ./openza-tasks_1.1.0_amd64.snap --dangerous
-```
-
-`--dangerous` is needed because the file is installed without a Snap Store signature. A locally installed Snap does not receive Store updates, so prefer the Snap Store when you can.
 
 ## Windows
 
