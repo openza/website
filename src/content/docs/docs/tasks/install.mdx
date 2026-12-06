@@ -81,12 +81,14 @@ sudo snap install ./openza-tasks_1.7.2_amd64.snap --dangerous
 
 Open **Openza Tasks** from your applications menu. You can start adding tasks right away; no account is needed.
 
-The `.deb`/`.rpm` packages and the Snap can be installed side by side. They keep separate local data folders, and [Personal Cloud](/docs/tasks/personal-cloud/) can sync tasks between them:
+The `.deb`/`.rpm` packages and the Snap can be installed side by side and keep separate local data folders:
 
 - **`.deb` / `.rpm`:** `~/.local/share/Openza/Tasks`
 - **Snap:** the Snap's shared data folder (`~/snap/openza-tasks/common`)
 
-Removing the package keeps your local task data in place.
+You can move tasks between them with [Personal Cloud](/docs/tasks/personal-cloud/) or [Backup and recovery](/docs/tasks/backup/). Because both Production installs share the same desktop Secret Service keyring, keep only one install paired to a given Personal Cloud instance at a time on the same user session (pairing a second install replaces the stored device credential for that cloud).
+
+Removing the `.deb` or `.rpm` package keeps your local task data in place. Removing the Snap removes its data folder (Snap keeps a temporary snapshot for 31 days unless you pass `--purge`), so export a backup first if you plan to remove the Snap.
 
 <Aside type="note" title="Signing in to connected apps">
 Openza Tasks keeps tokens and passphrases in your desktop's keyring through the Secret Service. Make sure your desktop session has a keyring available before you connect Todoist, Microsoft To Do, GitHub, or OneDrive.
