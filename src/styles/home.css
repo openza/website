@@ -963,12 +963,23 @@ h1 {
 		padding: 24px;
 	}
 
+	.nav {
+		height: auto;
+		flex-wrap: wrap;
+		gap: 10px 12px;
+		padding-top: 12px;
+		padding-bottom: 12px;
+	}
+
 	.nav-right {
-		gap: 12px;
+		display: contents;
 	}
 
 	.nav nav {
-		gap: 14px;
+		order: 3;
+		width: 100%;
+		flex-wrap: wrap;
+		gap: 8px 18px;
 	}
 
 	.theme-label {
