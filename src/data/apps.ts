@@ -28,6 +28,10 @@ export interface App {
 
 const microsoftStore = (id: string) => `https://apps.microsoft.com/detail/${id}`;
 
+export const tasksLinuxPackageVersion = '1.7.2';
+const tasksReleaseAsset = (file: string) =>
+	`https://github.com/openza/tasks/releases/download/v${tasksLinuxPackageVersion}/${file}`;
+
 export const apps: App[] = [
 	{
 		id: 'tasks',
@@ -37,7 +41,21 @@ export const apps: App[] = [
 		source: 'https://github.com/openza/tasks',
 		install: 'docs/tasks/install',
 		downloads: [
-			{ platform: 'Linux', store: 'Snap Store', href: 'https://snapcraft.io/openza-tasks' },
+			{
+				platform: 'Linux (.deb)',
+				store: 'Debian / Ubuntu · 64-bit Intel/AMD',
+				href: tasksReleaseAsset(`openza-tasks_${tasksLinuxPackageVersion}_amd64.deb`),
+			},
+			{
+				platform: 'Linux (.rpm)',
+				store: 'Fedora / RHEL · 64-bit Intel/AMD',
+				href: tasksReleaseAsset(`openza-tasks-${tasksLinuxPackageVersion}-1.x86_64.rpm`),
+			},
+			{
+				platform: 'Linux',
+				store: 'Snap Store · 64-bit Intel/AMD',
+				href: 'https://snapcraft.io/openza-tasks',
+			},
 			{ platform: 'Windows', store: 'Microsoft Store', href: microsoftStore('9NQGDKXGRGF8') },
 		],
 		features: [

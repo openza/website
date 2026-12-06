@@ -21,9 +21,9 @@ const extraFeatures = await Promise.all(
 	}),
 );
 
-const linux = app.downloads.find((d) => d.platform === 'Linux');
-const windows = app.downloads.find((d) => d.platform === 'Windows');
-if (!linux || !windows) throw new Error('Openza Tasks: expected Linux and Windows downloads');
+const hasLinux = app.downloads.some((d) => d.platform.startsWith('Linux'));
+const hasWindows = app.downloads.some((d) => d.platform === 'Windows');
+if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and Windows downloads');
 ---
 
 <Site
@@ -44,25 +44,34 @@ if (!linux || !windows) throw new Error('Openza Tasks: expected Linux and Window
 			</p>
 
 			<div class="cta-row">
-				<a class="btn-cta primary" href={linux.href}>
-					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-						<rect x="3" y="4" width="18" height="14" rx="2" />
-						<path d="M8 20h8M12 18v2" />
-					</svg>
-					<span class="btn-meta">
-						<span>Download for <span class="platform">{linux.platform}</span></span>
-						<span class="store-sub">{linux.store}</span>
-					</span>
-				</a>
-				<a class="btn-cta secondary" href={windows.href}>
-					<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-						<path d="M3 4.5 11.2 3.3v8.1H3V4.5Zm9.4-1.3L21 2v9.4h-8.6V3.2ZM3 12.6h8.2v8.1L3 19.5v-6.9Zm9.4 0H21V22l-8.6-1.2v-8.2Z" />
-					</svg>
-					<span class="btn-meta">
-						<span>Download for <span class="platform">{windows.platform}</span></span>
-						<span class="store-sub">{windows.store}</span>
-					</span>
-				</a>
+				{
+					app.downloads.map((download, index) => (
+						<a class:list={['btn-cta', index === 0 ? 'primary' : 'secondary']} href={download.href}>
+							{download.platform === 'Windows' ? (
+								<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+									<path d="M3 4.5 11.2 3.3v8.1H3V4.5Zm9.4-1.3L21 2v9.4h-8.6V3.2ZM3 12.6h8.2v8.1L3 19.5v-6.9Zm9.4 0H21V22l-8.6-1.2v-8.2Z" />
+								</svg>
+							) : (
+								<svg
+									width="18"
+									height="18"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									aria-hidden="true"
+								>
+									<rect x="3" y="4" width="18" height="14" rx="2" />
+									<path d="M8 20h8M12 18v2" />
+								</svg>
+							)}
+							<span class="btn-meta">
+								<span class="platform">{download.platform}</span>
+								<span class="store-sub">{download.store}</span>
+							</span>
+						</a>
+					))
+				}
 			</div>
 
 			<p class="trust-line">Free and open source · No account required · MIT license</p>
