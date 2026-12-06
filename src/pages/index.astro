@@ -2,13 +2,18 @@
 import Site from '../layouts/Site.astro';
 import Downloads from '../components/Downloads.astro';
 import { apps } from '../data/apps';
+
+const tasks = apps.find((app) => app.id === 'tasks');
+if (!tasks) throw new Error('Missing flagship app: tasks');
+const secondaryApps = apps.filter((app) => app.id !== 'tasks');
 ---
 
 <Site
 	title="Openza: local-first, open-source desktop apps"
 	description="Openza makes local-first, open-source desktop apps: Openza Tasks for Linux and Windows, and Openza Reader and Openza Flow for Windows."
+	ogImage="/images/og-openza.png"
 >
-	<section class="wrap hero">
+	<section class="wrap home-hero">
 		<h1>Local-first, open-source desktop apps.</h1>
 		<p class="lede">
 			Each app keeps your data on your own computer unless you choose to connect a service. All of them are MIT licensed
@@ -16,11 +21,61 @@ import { apps } from '../data/apps';
 		</p>
 	</section>
 
-	<section class="wrap apps" id="apps" aria-labelledby="apps-title">
-		<h2 id="apps-title" class="section-label">Apps</h2>
-		<ul class="app-grid">
+	<section class="wrap apps" id="apps" aria-labelledby="flagship-title">
+		<h2 id="flagship-title" class="section-label">Flagship app</h2>
+		<div class="featured-card">
+			<div>
+				<a class="featured-eyebrow" href="/tasks/">
+					<img src={tasks.icon} alt="" width="34" height="34" />
+					<span>{tasks.name}</span>
+				</a>
+				<h3>Your tasks, on your computer. Fast and offline.</h3>
+				<p class="tagline">
+					A native desktop task manager for Linux and Windows with Spaces, projects, Todoist and Microsoft To Do sync,
+					and an optional cloud you control.
+				</p>
+				<div class="featured-actions">
+					<a class="btn-cta primary" href="/tasks/">Explore Openza Tasks →</a>
+					{
+						tasks.downloads.map((download) => (
+							<a class="btn-cta secondary" href={download.href}>
+								<span class="btn-meta">
+									<span class="platform">{download.platform}</span>
+									<span class="store-sub">{download.store}</span>
+								</span>
+							</a>
+						))
+					}
+				</div>
+				<p class="links">
+					<a href="/tasks/">Features</a>
+					<a href="/docs/tasks/">Docs</a>
+					<a href={tasks.source}>Source</a>
+				</p>
+			</div>
+
+			<a class="shot-frame" href="/tasks/" aria-label="Explore Openza Tasks">
+				<img
+					class="shot-light"
+					src="/images/tasks-hero-light.png"
+					alt="Openza Tasks desktop app in light mode showing Today list and task details"
+					width="1600"
+					height="1040"
+				/>
+				<img
+					class="shot-dark"
+					src="/images/tasks-hero-dark.png"
+					alt="Openza Tasks desktop app in dark mode showing Today list and task details"
+					width="1600"
+					height="1040"
+				/>
+			</a>
+		</div>
+
+		<h2 class="section-label">More Openza apps</h2>
+		<ul class="secondary-grid">
 			{
-				apps.map((app) => (
+				secondaryApps.map((app) => (
 					<li class="app-card">
 						<div class="app-head">
 							<img src={app.icon} alt="" width="40" height="40" />

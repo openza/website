@@ -5,7 +5,9 @@ import Downloads from '../../components/Downloads.astro';
 import { apps, docsHref, type App } from '../../data/apps';
 
 export function getStaticPaths() {
-	return apps.map((app) => ({ params: { app: app.id }, props: { app } }));
+	return apps
+		.filter((app) => app.id !== 'tasks')
+		.map((app) => ({ params: { app: app.id }, props: { app } }));
 }
 
 const { app } = Astro.props as { app: App };
