@@ -1,0 +1,256 @@
+---
+import { getEntry } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import { apps, docsHref } from '../../data/apps';
+
+const app = apps.find((entry) => entry.id === 'tasks');
+if (!app) throw new Error('Missing app configuration: tasks');
+
+const extraDocs = [
+	'docs/tasks/github-issues',
+	'docs/tasks/backup',
+	'docs/tasks/markdown',
+	'docs/tasks/command-line',
+];
+
+const extraFeatures = await Promise.all(
+	extraDocs.map(async (doc) => {
+		const entry = await getEntry('docs', doc);
+		if (!entry) throw new Error(`Openza Tasks: missing guide page ${doc}`);
+		return { doc, title: entry.data.title, description: entry.data.description };
+	}),
+);
+
+const linux = app.downloads.find((d) => d.platform === 'Linux');
+const windows = app.downloads.find((d) => d.platform === 'Windows');
+if (!linux || !windows) throw new Error('Openza Tasks: expected Linux and Windows downloads');
+---
+
+<Site
+	title="Openza Tasks: Your tasks, on your computer. Fast and offline."
+	description="A native, local-first desktop task manager for Linux and Windows. Organize with Spaces, projects, and labels, bring in Todoist or Microsoft To Do, and stay in control of your data."
+	ogImage="/images/og-tasks.png"
+>
+	<section class="wrap split-hero">
+		<div>
+			<div class="product-eyebrow">
+				<img src={app.icon} alt="" width="28" height="28" />
+				<span>{app.name}</span>
+			</div>
+			<h1>Your tasks, on your computer. Fast and offline.</h1>
+			<p class="lede">
+				A native desktop task manager for Linux and Windows. Organize with Spaces, projects, and labels, bring in
+				Todoist or Microsoft To Do, and keep full control of your data.
+			</p>
+
+			<div class="cta-row">
+				<a class="btn-cta primary" href={linux.href}>
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+						<rect x="3" y="4" width="18" height="14" rx="2" />
+						<path d="M8 20h8M12 18v2" />
+					</svg>
+					<span class="btn-meta">
+						<span>Download for <span class="platform">{linux.platform}</span></span>
+						<span class="store-sub">{linux.store}</span>
+					</span>
+				</a>
+				<a class="btn-cta secondary" href={windows.href}>
+					<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+						<path d="M3 4.5 11.2 3.3v8.1H3V4.5Zm9.4-1.3L21 2v9.4h-8.6V3.2ZM3 12.6h8.2v8.1L3 19.5v-6.9Zm9.4 0H21V22l-8.6-1.2v-8.2Z" />
+					</svg>
+					<span class="btn-meta">
+						<span>Download for <span class="platform">{windows.platform}</span></span>
+						<span class="store-sub">{windows.store}</span>
+					</span>
+				</a>
+			</div>
+
+			<p class="trust-line">Free and open source · No account required · MIT license</p>
+			<p class="links">
+				<a href={docsHref(app.install)}>Install help</a>
+				<a href="/docs/tasks/">Docs</a>
+				<a href={app.source}>Source on GitHub</a>
+			</p>
+		</div>
+
+		<div class="shot-frame">
+			<img
+				class="shot-light"
+				src="/images/tasks-hero-light.png"
+				alt="Openza Tasks desktop app in light mode showing sidebar lists, Today tasks, and task details"
+				width="1600"
+				height="1040"
+			/>
+			<img
+				class="shot-dark"
+				src="/images/tasks-hero-dark.png"
+				alt="Openza Tasks desktop app in dark mode showing sidebar lists, Today tasks, and task details"
+				width="1600"
+				height="1040"
+			/>
+		</div>
+	</section>
+
+	<section class="wrap spotlights" aria-label="Key workflows">
+		<div class="spotlight">
+			<div class="spot-copy">
+				<div class="spot-kicker">Daily Planning</div>
+				<h2>Capture in seconds, plan without clutter.</h2>
+				<p>
+					Drop tasks straight into Inbox, focus on Today, or scan ahead in Calendar. Everything stays instant because
+					your task database lives right on your computer in SQLite.
+				</p>
+				<a class="guide-link" href="/docs/tasks/working-with-tasks/">Read the daily workflow guide →</a>
+			</div>
+			<div class="spot-visual">
+				<div class="spot-panel">
+					<div class="spot-stack">
+						<div class="spot-item">
+							<div>
+								<strong>Quick capture with keyboard shortcuts</strong>
+								<span class="sub">Add a task with just a title—projects, dates, and labels are always optional.</span>
+							</div>
+							<span class="pill mono">Ctrl + N</span>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong>Built-in lists that stay out of your way</strong>
+								<span class="sub">Inbox · Next Actions · Today · Calendar · Waiting For · Someday</span>
+							</div>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong>Zero lag, zero spinners</strong>
+								<span class="sub">Works identically offline with no sign-in required.</span>
+							</div>
+							<span class="pill accent">100% Local</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="spotlight reverse">
+			<div class="spot-copy">
+				<div class="spot-kicker">Organization</div>
+				<h2>Separate work and life with Spaces.</h2>
+				<p>
+					Keep unrelated areas cleanly apart with Spaces, group bigger efforts into projects, and slice across
+					everything with your own labels and filters—without forcing a rigid system.
+				</p>
+				<a class="guide-link" href="/docs/tasks/organize/">Explore Spaces, projects and labels →</a>
+			</div>
+			<div class="spot-visual">
+				<div class="spot-panel">
+					<div class="spot-tabs">
+						<span class="pill accent">Work Space</span>
+						<span class="pill">Personal</span>
+						<span class="pill">Open Source</span>
+					</div>
+					<div class="spot-stack">
+						<div class="spot-item">
+							<div>
+								<strong>Website Refresh</strong>
+								<span class="sub">6 open tasks · #design #launch</span>
+							</div>
+							<span class="pill">Project</span>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong>Linux Snap Release</strong>
+								<span class="sub">3 open tasks · #release</span>
+							</div>
+							<span class="pill">Project</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="spotlight">
+			<div class="spot-copy">
+				<div class="spot-kicker">Connected Apps</div>
+				<h2>Bring in Todoist and Microsoft To Do.</h2>
+				<p>
+					Already have tasks in Todoist or Microsoft To Do? Pull them into one calm desktop workspace, keep completions
+					and edits synced back, and switch at your own pace.
+				</p>
+				<a class="guide-link" href="/docs/tasks/connected-apps/">See how connected apps work →</a>
+			</div>
+			<div class="spot-visual">
+				<div class="spot-panel">
+					<div class="spot-stack">
+						<div class="spot-item">
+							<div>
+								<strong>Todoist</strong>
+								<span class="sub">Sync tasks, completions, reopens, and title edits</span>
+							</div>
+							<span class="status-connected"><span class="status-dot"></span>Connected</span>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong>Microsoft To Do</strong>
+								<span class="sub">Import lists and write completions back</span>
+							</div>
+							<span class="status-connected"><span class="status-dot"></span>Connected</span>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong>Credentials stay on your desktop</strong>
+								<span class="sub">Stored in your OS credential store—never sent to Openza servers.</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="spotlight reverse">
+			<div class="spot-copy">
+				<div class="spot-kicker">Personal Cloud <span class="badge">Preview</span></div>
+				<h2>An optional cloud you own and control.</h2>
+				<p>
+					Want a web companion or sync across devices without handing your tasks to a third-party SaaS? Deploy a
+					private copy into your own Cloudflare account, or stay completely local.
+				</p>
+				<a class="guide-link" href="/docs/tasks/personal-cloud/">Read the Personal Cloud guide →</a>
+			</div>
+			<div class="spot-visual">
+				<div class="spot-panel">
+					<div class="spot-stack">
+						<div class="spot-item">
+							<div>
+								<strong>Runs in your Cloudflare account</strong>
+								<span class="sub">One Worker and D1 database. Openza never hosts your tasks.</span>
+							</div>
+							<span class="badge">Preview</span>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong>Passkey sign-in and desktop pairing</strong>
+								<span class="sub">Revoke lost devices anytime from Web Settings.</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="wrap more-band" aria-labelledby="also-included-title">
+		<h2 id="also-included-title" class="section-label">Also included</h2>
+		<ul class="more-grid">
+			{
+				extraFeatures.map((feature) => (
+					<li>
+						<a class="more-card" href={docsHref(feature.doc)}>
+							<h3>{feature.title}</h3>
+							<p>{feature.description}</p>
+							<span class="more">Read the guide</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</Site>

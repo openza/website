@@ -5,10 +5,13 @@ import '../styles/home.css';
 interface Props {
 	title: string;
 	description: string;
+	ogImage?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, ogImage = '/images/og-openza.png' } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
+const ogImageUrl = new URL(ogImage, Astro.site);
+const pathname = Astro.url.pathname;
 ---
 
 <!doctype html>
@@ -26,6 +29,14 @@ const url = new URL(Astro.url.pathname, Astro.site);
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content={url} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
+		<script is:inline src="/theme.js"></script>
 	</head>
 	<body>
 		<a class="skip" href="#main">Skip to content</a>
@@ -35,12 +46,25 @@ const url = new URL(Astro.url.pathname, Astro.site);
 					<img src="/openza.svg" alt="" width="28" height="28" />
 					<span>Openza</span>
 				</a>
-				<nav aria-label="Main">
-					<a href="/#apps">Apps</a>
-					<a href="/docs/">Docs</a>
-					<a href="/privacy/">Privacy</a>
-					<a href="https://github.com/openza">GitHub</a>
-				</nav>
+				<div class="nav-right">
+					<nav aria-label="Main">
+						<a href="/tasks/" aria-current={pathname === '/tasks/' ? 'page' : undefined}>Tasks</a>
+						<a href="/#apps">Apps</a>
+						<a href="/docs/">Docs</a>
+						<a href="/privacy/">Privacy</a>
+						<a href="https://github.com/openza">GitHub</a>
+					</nav>
+					<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">
+						<svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<circle cx="12" cy="12" r="4" />
+							<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+						</svg>
+						<svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+						</svg>
+						<span class="theme-label">Dark</span>
+					</button>
+				</div>
 			</div>
 		</header>
 
@@ -57,6 +81,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
 		<footer class="wrap foot">
 			<p>Openza · Open-source apps by Deependra Solanky</p>
 			<nav aria-label="Footer">
+				<a href="/tasks/">Tasks</a>
 				<a href="/#apps">Apps</a>
 				<a href="/docs/">Docs</a>
 				<a href="/privacy/">Privacy</a>
