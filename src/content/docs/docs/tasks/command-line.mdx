@@ -37,4 +37,6 @@ openza sync run
 
 Every command accepts `--format text`, `--format json`, or `--format tsv`. JSON output is versioned, so scripts can rely on it. Deleting a task requires `--yes`.
 
+Use `openza task list --view no-project` to list open tasks without a project, including subtasks and tasks with **None** status. Add `--space` to list tasks in one Space. Use `openza project list --format json` for each project's open task counts by workflow status.
+
 The full reference, including exit codes and output formats, is in the [CLI documentation](https://github.com/openza/tasks/blob/main/docs/cli.md).
