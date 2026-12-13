@@ -1,0 +1,17 @@
+---
+title: Moving from Microsoft To Do
+description: Bring open tasks from your Microsoft To Do lists into Openza projects.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+<Steps>
+1. [Connect Microsoft To Do](/docs/tasks/connected-apps/#microsoft-to-do) and sync. Open **Bring in my To Do lists as projects**. You can reopen it from **Settings > Integrations > Microsoft To Do**.
+2. For each list, choose a Space and a project. **Create a new project** is the default and uses the list's name. You can instead choose an existing project in that Space or **Skip this list**.
+3. Select **Add open tasks** to start the move. The move doesn't import completed tasks or tasks you've already skipped in Connected. To Do steps come over as subtasks, reminders are kept, and categories become labels.
+4. Review how many lists were linked or skipped and how many tasks were added or skipped. Choose **Keep connected** to continue syncing, or **Disconnect** to stop syncing. Disconnecting keeps the projects and tasks you already added.
+</Steps>
+
+Select **Stop** during the move to keep the tasks already added and leave the rest in Microsoft To Do. To resume, reopen **Bring in my To Do lists as projects**. The saved Projects and Spaces are selected for you, and tasks you already added aren't duplicated.
+
+If you stay connected, the list mapping itself never adds tasks automatically. New open tasks from linked lists wait in **Connected**. When you click **Add** on a task, Openza uses the saved project and Space. Changing a list's destination doesn't move tasks you've already added.
