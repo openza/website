@@ -32,6 +32,7 @@ export default defineConfig({
 						{ label: 'Working with tasks', slug: 'docs/tasks/working-with-tasks' },
 						{ label: 'Spaces, projects and labels', slug: 'docs/tasks/organize' },
 						{ label: 'Connected apps', slug: 'docs/tasks/connected-apps' },
+						{ label: 'Moving from Microsoft To Do', slug: 'docs/tasks/moving-from-microsoft-to-do' },
 						{ label: 'GitHub issues', slug: 'docs/tasks/github-issues' },
 						{ label: 'Backup and recovery', slug: 'docs/tasks/backup' },
 						{ label: 'Markdown import and export', slug: 'docs/tasks/markdown' },
