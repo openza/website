@@ -46,6 +46,12 @@ Repeat settings that come from Todoist or Microsoft To Do are kept. Completing a
 
 Select **Delete** in task details and confirm. Deleting cannot be undone. A task still linked to Todoist or Microsoft To Do is managed in that app; delete it there and sync.
 
+## Changes made elsewhere
+
+When sync or the command line updates a task you have open, the desktop refreshes the list and keeps the task selected if it is still in the list. If you are editing a different field, your edit is kept. If the same field changed elsewhere, Openza keeps the newer value and shows “This task was updated elsewhere. The view has been refreshed.”
+
+If a task changes before you complete or delete it, Openza checks the latest version. A change to another field does not block either action. If the completion state has changed before you complete the task, or the task is already gone, Openza refreshes the view and shows the same message.
+
 ## Copy
 
 Right-click a task to copy its title, notes, source, or all of its information.
