@@ -16,9 +16,19 @@ Openza Tasks works on its own. Connect Todoist or Microsoft To Do only if you wa
 
 Start a sync from **Sync > Sync now**. To sync in the background, turn on **Settings > Integrations > Automatic sync**, which refreshes connected apps every five minutes while Openza Tasks is running.
 
+The desktop refreshes the visible task list after the connected apps finish syncing, without waiting for Personal Cloud. If the selected task is still in the list, it stays selected.
+
 <Aside type="note" title="Date changes">
 If a date changes in the connected app after you set a different one in Openza, Openza asks which date to keep.
 </Aside>
+
+## Sync status
+
+On the **Sync** page, **Sync phases** shows separate results for **Provider sync**, **Personal Cloud**, **Provider bridge**, and **Personal Cloud follow-up**. Without Personal Cloud, only the connected-app phase applies. A phase that did not run is marked **Not run**.
+
+The progress indicator stops when the current phase ends. During larger syncs, the status can show counts for provider items processed or Personal Cloud changes uploaded and downloaded. Each phase has its own timeout. Check the phase results to see what completed, failed, or timed out.
+
+The temporary sync notice clears on its own. Error and conflict messages are shown separately.
 
 ## Todoist
 
