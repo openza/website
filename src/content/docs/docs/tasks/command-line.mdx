@@ -30,11 +30,16 @@ openza search <query>
 openza task list | show | add | update | complete | reopen | delete
 openza space list
 openza project list
-openza label list
+openza label list --space Work
+openza label list --all
+openza label create Focus --space Work
+openza label update <id> --all-spaces
 openza sync status
 openza sync run
 ```
 
 Every command accepts `--format text`, `--format json`, or `--format tsv`. JSON output is versioned, so scripts can rely on it. Deleting a task requires `--yes`.
+
+Creating a label without a Space flag makes it available in All spaces. Task add and update resolve label names in the task’s Space. Use `--force` with `label update` if the new scope removes the label from tasks in other Spaces; without it the command reports the counts and exits non-zero.
 
 The full reference, including exit codes and output formats, is in the [CLI documentation](https://github.com/openza/tasks/blob/main/docs/cli.md).
