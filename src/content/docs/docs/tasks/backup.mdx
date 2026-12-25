@@ -15,9 +15,9 @@ Your tasks live in a local database on your computer. Openza Tasks gives you thr
 
 ## Restore points
 
-With **Automatic local restore points** on, Openza creates restore points by itself, for example before an import, a restore, or a database upgrade. Select **Create restore point** to make one now.
+With **Automatic local restore points** on, Openza creates a daily restore point when you use the app. Select **Create restore point** to make one now.
 
-From the list you can restore, delete, or export a restore point.
+You can delete or export a local restore point from the **Restore** list.
 
 <Aside type="caution">
 Restore points are kept with the app's data. Uninstalling the app can remove them, so they are not a full backup.
@@ -25,20 +25,27 @@ Restore points are kept with the app's data. Uninstalling the app can remove the
 
 ## Backup files
 
-Select **Export backup file** to save a copy of your database anywhere you like, such as an external drive. Select **Restore from file** to bring one back.
+Select **Export backup file** to save a copy of your database anywhere you like, such as an external drive.
 
 ## OneDrive backup
 
 OneDrive backup is optional and off by default.
 
 1. Under **OneDrive backup**, select **Connect / change account** and sign in. This can be a different Microsoft account from the one you use for Microsoft To Do.
-2. Turn on **Automatic OneDrive backup**, or select **Back up now**.
-3. To restore, select **Refresh backups**, choose a backup, and select **Restore selected cloud backup**.
+2. Turn on **Automatic OneDrive backup** to upload backups. Once it is on, you can select **Back up now** to create and upload one immediately.
 
 Turn on **Encrypt backups with a passphrase** to encrypt snapshots before they are uploaded. Keep the passphrase safe: an encrypted backup can only be restored with the passphrase used when it was created. Changing the passphrase affects future backups only.
 
-## Restoring is safe
+## Restore a backup
 
-Every restore first creates a safety restore point, so you can go back if you picked the wrong backup. Restoring the database does not restore sign-ins to connected apps.
+Open **Settings > Data and recovery > Restore**. On a fresh install, select **Restore from a backup** in **Get started** to open the same list.
+
+1. Choose a backup under **On this device** or **OneDrive**, then select **Restore selected**. For an exported database, choose **Restore from file** instead.
+2. Review the confirmation. It compares the backup's task, project, and Space counts with your current counts, where available. Restoring replaces local changes made since the backup. Disconnect Personal Cloud first: restoring does not roll back Personal Cloud or connected apps, and it does not restore sign-ins.
+3. Select **Restore**. The progress dialog shows verification, creation of a local safety restore point, and database replacement, in that order. The safety point lets you go back if you picked the wrong backup.
+
+If you are not signed in to OneDrive, select **Connect OneDrive** in **Restore**. Backups load automatically when Settings opens, after you connect, and after an upload. You do not need to enable automatic uploads to restore. The last-checked line has an optional **Refresh** button.
+
+For OneDrive restores, the first progress step is downloading the backup. Select **Cancel download** during that step to discard the download without changing your data. For an encrypted backup, enter the passphrase used when it was created. If it doesn't unlock the backup, you can try again without restarting the download, or cancel without changing your data.
 
 To see the files, select **Open data folder**.
