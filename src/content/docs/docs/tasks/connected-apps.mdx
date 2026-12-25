@@ -17,7 +17,7 @@ Openza Tasks works on its own. Connect Todoist or Microsoft To Do only if you wa
 Start a sync from **Sync > Sync now**. To sync in the background, turn on **Settings > Integrations > Automatic sync**, which refreshes connected apps every five minutes while Openza Tasks is running.
 
 <Aside type="note" title="Date changes">
-If a date changes in the connected app after you set a different one in Openza, Openza asks which date to keep.
+For dates that are not written back, Openza may ask which date to keep when the connected app has a different date.
 </Aside>
 
 ## Todoist
@@ -46,6 +46,10 @@ Treat the API token like a password. Openza stores it in your desktop keyring.
 </Steps>
 
 Personal, work, and school Microsoft accounts work. You do not need to register anything with Microsoft yourself. Openza imports your lists and tasks, and Microsoft categories become labels.
+
+Rename a linked task in Openza, and the new title is sent to Microsoft To Do on the next sync. For a non-repeating task, set, change, or clear **Deadline** to update its Microsoft To Do due date. **Date** is your Openza planning date and does not change Microsoft To Do.
+
+Dates on repeating Microsoft To Do tasks stay read-only in Openza. Change the due date or repeat rule in Microsoft To Do, then sync. If a title or deadline edit fails to sync, Openza keeps your edit; check **Sync** for failed changes.
 
 ## Disconnect
 
