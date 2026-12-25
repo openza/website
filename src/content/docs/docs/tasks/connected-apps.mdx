@@ -10,11 +10,17 @@ Openza Tasks works on its own. Connect Todoist or Microsoft To Do only if you wa
 ## How it works
 
 1. Openza reads tasks from the connected app when you sync.
-2. New tasks wait in the **Connected tasks** pane of Inbox. Choose **Add** to bring a task into Openza, **Skip** to hide it, or **Add all to Inbox**.
+2. New tasks wait in the **Connected app tasks** pane of Inbox. Choose **Add** to bring a task into Openza or **Skip** to hide it. To add all waiting tasks, use the button that shows the count, for example **Add all 120 to Inbox**. Search and filters don't change which tasks it adds.
 3. Added tasks stay linked to the original. Completing or reopening one in Openza updates the original on the next sync.
 4. Notes, labels, priority, project, and status you set in Openza stay in Openza.
 
 Start a sync from **Sync > Sync now**. To sync in the background, turn on **Settings > Integrations > Automatic sync**, which refreshes connected apps every five minutes while Openza Tasks is running.
+
+### Adding tasks in bulk
+
+For both Todoist and Microsoft To Do, the pane shows a progress bar and a count such as **Adding 37 of 120…**. The **Add all** button is disabled while the run is in progress. Select **Stop** to end the run and keep the tasks already added.
+
+The summary shows how many tasks were added, even if you stopped early. If a Todoist rule couldn't move an added task to a project in Todoist, the task stays in Openza and the summary reports the filing failure. Select **Show failures** for details.
 
 <Aside type="note" title="Date changes">
 If a date changes in the connected app after you set a different one in Openza, Openza asks which date to keep.
