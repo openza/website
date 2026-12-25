@@ -42,3 +42,15 @@ Every command accepts `--format text`, `--format json`, or `--format tsv`. JSON 
 If a task returns to an archived project in an active Space, the restore output names the project (for example, `Restored to Garden (archived)`). If the project's Space is archived, the task returns to Inbox instead.
 
 The full reference, including exit codes and output formats, is in the [CLI documentation](https://github.com/openza/tasks/blob/main/docs/cli.md).
+
+## Change several tasks
+
+Pass several IDs to `task update`, `task complete`, `task reopen`, or `task delete`:
+
+```bash
+openza task update TASK_ID_1 TASK_ID_2 --priority high
+openza task complete TASK_ID_1 TASK_ID_2
+openza task delete TASK_ID_1 TASK_ID_2 --yes
+```
+
+Openza reports a result for each ID in input order and exits with the first failed result's exit code. For an operation that includes subtasks, supplying both the parent and a subtask does not perform the operation twice; the subtask result identifies the parent that covered it. Use `--revision` with a single ID only. Multi-task deletion requires `--yes` unless you are using `--dry-run`.
