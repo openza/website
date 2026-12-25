@@ -38,6 +38,14 @@ openza sync status
 openza sync run
 ```
 
+Preview a project move and get counts for tasks, completed tasks, subtasks, child projects, and labels:
+
+```sh
+openza --format json project update PROJECT_ID --space Work --dry-run
+```
+
+Remove `--dry-run` to move. Exit `0` means success; `4` means a name clash. Use `--name NEW_NAME` for a new project name, or rename a conflicting child project before retrying. The move creates a local restore point and does not write to providers.
+
 Every command accepts `--format text`, `--format json`, or `--format tsv`. JSON output is versioned, so scripts can rely on it. Deleting a task requires `--yes`.
 
 Creating a label without a Space flag makes it available in All spaces. Task add and update resolve label names in the task’s Space. Use `--force` with `label update` if the new scope removes the label from tasks in other Spaces; without it the command reports the counts and exits non-zero.
