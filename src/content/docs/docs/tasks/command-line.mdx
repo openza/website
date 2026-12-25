@@ -27,7 +27,7 @@ If both a `.deb`/`.rpm` package and the Snap are installed, `/usr/bin/openza` ta
 ```text
 openza status
 openza search <query>
-openza task list | show | add | update | complete | reopen | delete
+openza task list | show | add | update | complete | reopen | delete | restore
 openza space list
 openza project list
 openza label list
@@ -35,6 +35,10 @@ openza sync status
 openza sync run
 ```
 
-Every command accepts `--format text`, `--format json`, or `--format tsv`. JSON output is versioned, so scripts can rely on it. Deleting a task requires `--yes`.
+Every command accepts `--format text`, `--format json`, or `--format tsv`. JSON output is versioned, so scripts can rely on it.
+
+`openza task delete ID` moves the task and its subtasks to Recently deleted. Add `--yes` when deleting a task with subtasks. Use `--dry-run` to check what will be deleted, or `--permanent --yes` to skip Recently deleted. List deleted tasks with `openza task list --view deleted` and restore a task and its deleted subtasks with `openza task restore ID`.
+
+If a task returns to an archived project in an active Space, the restore output names the project (for example, `Restored to Garden (archived)`). If the project's Space is archived, the task returns to Inbox instead.
 
 The full reference, including exit codes and output formats, is in the [CLI documentation](https://github.com/openza/tasks/blob/main/docs/cli.md).

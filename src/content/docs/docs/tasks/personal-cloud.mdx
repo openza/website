@@ -40,6 +40,8 @@ Desktop sync makes your Openza tasks across Spaces available to your cloud. Add,
 
 Your Cloudflare account has daily limits. Openza spreads a large first sync over several days and pauses sync when the daily limit is reached.
 
+Desktop deletions sync without waiting for the 30-day retention period. Restore and permanent deletion also sync across devices. If your cloud is older, Openza sends deletions but waits for a cloud update before sending restores. An older desktop may need an app update before it can sync with an updated cloud. Recently deleted is available on desktop, not in the Web app.
+
 ## Good to know
 
 **Does my data go to an Openza server?** No Openza-operated task-hosting service sits in the sync path. Your task copy is in your Cloudflare account. Cloudflare processes and stores that content; this is not end-to-end encryption.
