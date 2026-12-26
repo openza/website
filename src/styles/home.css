@@ -1044,3 +1044,7 @@ h1 {
 	max-width: 20ch;
 	font-size: clamp(32px, 3.5vw, 44px);
 }
+
+.nowrap {
+	white-space: nowrap;
+}
