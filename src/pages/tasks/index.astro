@@ -27,8 +27,8 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 ---
 
 <Site
-	title="Openza Tasks: Your tasks, on your computer. Fast and offline."
-	description="A native, local-first desktop task manager for Linux and Windows. Organize with Spaces, projects, and labels, bring in Todoist or Microsoft To Do, and stay in control of your data."
+	title="Openza Tasks: a simple, native, local-first to-do app for Windows and Linux"
+	description="A simple, native, local-first to-do app for Windows and Linux. Your tasks stay on your own computer. Free and open source, no account needed. Works great for GTD."
 	ogImage="/images/og-tasks.png"
 >
 	<section class="wrap split-hero">
@@ -37,10 +37,9 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 				<img src={app.icon} alt="" width="28" height="28" />
 				<span>{app.name}</span>
 			</div>
-			<h1>Your tasks, on your computer. Fast and offline.</h1>
+			<h1 class="long-title">A simple, native, local-first to-do app for Windows and Linux.</h1>
 			<p class="lede">
-				A native desktop task manager for Linux and Windows. Organize with Spaces, projects, and labels, bring in
-				Todoist or Microsoft To Do, and keep full control of your data.
+				Your tasks stay on your own computer. Free and open source, no account needed. Works great for GTD.
 			</p>
 
 			<div class="cta-row">
@@ -85,54 +84,143 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 		<div class="shot-frame">
 			<img
 				class="shot-light"
-				src="/images/tasks-hero-light.png"
-				alt="Openza Tasks desktop app in light mode showing sidebar lists, Today tasks, and task details"
+				src="/images/tasks/light-today-open-task.webp"
+				alt="Openza Tasks in light mode: the Today list with a task open beside it, showing its notes and checklist"
 				width="1600"
-				height="1040"
+				height="900"
 			/>
 			<img
 				class="shot-dark"
-				src="/images/tasks-hero-dark.png"
-				alt="Openza Tasks desktop app in dark mode showing sidebar lists, Today tasks, and task details"
+				src="/images/tasks/dark-next-actions-checklist.webp"
+				alt="Openza Tasks in dark mode: Next Actions with a task open, showing its checklist"
 				width="1600"
-				height="1040"
+				height="900"
 			/>
 		</div>
 	</section>
 
-	<section class="wrap spotlights" aria-label="Key workflows">
+	<section class="wrap spotlights" aria-label="What Openza Tasks does">
 		<div class="spotlight">
 			<div class="spot-copy">
-				<div class="spot-kicker">Daily Planning</div>
-				<h2>Capture in seconds, plan without clutter.</h2>
+				<div class="spot-kicker">Well made</div>
+				<h2>A native desktop app, not a web page in a window.</h2>
 				<p>
-					Drop tasks straight into Inbox, focus on Today, or scan ahead in Calendar. Everything stays instant because
-					your task database lives right on your computer in SQLite.
+					Every task has one circle: it shows the task's status, and one click finishes it. Open a task and it
+					reads like a page beside your list, with your notes as formatted text. Press F1 to see every keyboard
+					shortcut.
 				</p>
 				<a class="guide-link" href="/docs/tasks/working-with-tasks/">Read the daily workflow guide →</a>
+			</div>
+			<div class="spot-visual shot-frame">
+				<img
+					src="/images/tasks/light-repeating-task.webp"
+					alt="A task open beside the list, reading like a page, with its repeat shown in plain words"
+					width="1600"
+					height="900"
+					loading="lazy"
+				/>
+			</div>
+		</div>
+
+		<div class="spotlight reverse">
+			<div class="spot-copy">
+				<div class="spot-kicker">Plan your way</div>
+				<h2>Next, Waiting For, Someday and your projects.</h2>
+				<p>
+					Give each task a status, keep work and home apart with Spaces, and use labels for anything else. Review
+					every project with its tasks beside it, and see at a glance which projects have no next step.
+				</p>
+				<a class="guide-link" href="/docs/tasks/organize/">Explore Spaces, projects and labels →</a>
+			</div>
+			<div class="spot-visual shot-frame">
+				<img
+					src="/images/tasks/light-projects-review.webp"
+					alt="The Projects page: a list of projects with the tasks of the selected project beside it"
+					width="1600"
+					height="900"
+					loading="lazy"
+				/>
+			</div>
+		</div>
+
+		<div class="spotlight">
+			<div class="spot-copy">
+				<div class="spot-kicker">Your day and week</div>
+				<h2>Drag tasks onto a day and a time.</h2>
+				<p>
+					See what's on Today and what's overdue. Plan your week in Calendar by dragging tasks onto a day, and
+					repeat tasks on the days you choose, or a set time after you finish.
+				</p>
+			</div>
+			<div class="spot-visual shot-frame">
+				<img
+					src="/images/tasks/light-calendar-week.webp"
+					alt="The Calendar week view with tasks placed on days and times"
+					width="1600"
+					height="900"
+					loading="lazy"
+				/>
+			</div>
+		</div>
+
+		<div class="spotlight reverse">
+			<div class="spot-copy">
+				<div class="spot-kicker">Details when you need them</div>
+				<h2>Checklists inside tasks, in light or dark.</h2>
+				<p>
+					Add a checklist to a task and tick it off as you go. When it grows, turn the task into a project. Select
+					several tasks at once to change them together, and Undo brings back what you just finished or deleted.
+				</p>
+			</div>
+			<div class="spot-visual shot-frame">
+				<img
+					src="/images/tasks/dark-next-actions-checklist.webp"
+					alt="Next Actions in dark mode with a task open, showing its checklist"
+					width="1600"
+					height="900"
+					loading="lazy"
+				/>
+			</div>
+		</div>
+
+		<div class="spotlight">
+			<div class="spot-copy">
+				<div class="spot-kicker">Your tasks are yours</div>
+				<h2>One open file on your own computer.</h2>
+				<p>
+					Your tasks live in one SQLite file on your computer, and Settings shows exactly where it is. Make
+					restore points, export a backup file, back up to OneDrive if you like, or export your tasks as
+					Markdown. Deleted tasks stay in Recently deleted for 30 days.
+				</p>
+				<a class="guide-link" href="/docs/tasks/backup/">Read the backup guide →</a>
 			</div>
 			<div class="spot-visual">
 				<div class="spot-panel">
 					<div class="spot-stack">
 						<div class="spot-item">
 							<div>
-								<strong>Quick capture with keyboard shortcuts</strong>
-								<span class="sub">Add a task with just a title—projects, dates, and labels are always optional.</span>
+								<strong>One local database</strong>
+								<span class="sub">A single SQLite file. Open data folder shows it.</span>
 							</div>
-							<span class="pill mono">Ctrl + N</span>
+							<span class="pill accent">Your computer</span>
 						</div>
 						<div class="spot-item">
 							<div>
-								<strong>Built-in lists that stay out of your way</strong>
-								<span class="sub">Inbox · Next Actions · Today · Calendar · Waiting For · Someday</span>
+								<strong>Restore points and backup files</strong>
+								<span class="sub">Restore any backup from one list, even one from another computer.</span>
 							</div>
 						</div>
 						<div class="spot-item">
 							<div>
-								<strong>Zero lag, zero spinners</strong>
-								<span class="sub">Works identically offline with no sign-in required.</span>
+								<strong>Optional OneDrive backup</strong>
+								<span class="sub">Encrypt backups with a passphrase if you like.</span>
 							</div>
-							<span class="pill accent">100% Local</span>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong>Markdown import and export</strong>
+								<span class="sub">Take your tasks anywhere as plain text.</span>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -141,48 +229,11 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 
 		<div class="spotlight reverse">
 			<div class="spot-copy">
-				<div class="spot-kicker">Organization</div>
-				<h2>Separate work and life with Spaces.</h2>
-				<p>
-					Keep unrelated areas cleanly apart with Spaces, group bigger efforts into projects, and slice across
-					everything with your own labels and filters—without forcing a rigid system.
-				</p>
-				<a class="guide-link" href="/docs/tasks/organize/">Explore Spaces, projects and labels →</a>
-			</div>
-			<div class="spot-visual">
-				<div class="spot-panel">
-					<div class="spot-tabs">
-						<span class="pill accent">Work Space</span>
-						<span class="pill">Personal</span>
-						<span class="pill">Open Source</span>
-					</div>
-					<div class="spot-stack">
-						<div class="spot-item">
-							<div>
-								<strong>Website Refresh</strong>
-								<span class="sub">6 open tasks · #design #launch</span>
-							</div>
-							<span class="pill">Project</span>
-						</div>
-						<div class="spot-item">
-							<div>
-								<strong>Linux Snap Release</strong>
-								<span class="sub">3 open tasks · #release</span>
-							</div>
-							<span class="pill">Project</span>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<div class="spotlight">
-			<div class="spot-copy">
-				<div class="spot-kicker">Connected Apps</div>
+				<div class="spot-kicker">All your tasks in one place</div>
 				<h2>Bring in Todoist and Microsoft To Do.</h2>
 				<p>
-					Already have tasks in Todoist or Microsoft To Do? Pull them into one calm desktop workspace, keep completions
-					and edits synced back, and switch at your own pace.
+					Already have tasks in Todoist or Microsoft To Do? Bring them in and keep working in Openza. Changes go
+					both ways with Todoist, and finishing a To Do task in Openza finishes it there too.
 				</p>
 				<a class="guide-link" href="/docs/tasks/connected-apps/">See how connected apps work →</a>
 			</div>
@@ -214,12 +265,12 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 			</div>
 		</div>
 
-		<div class="spotlight reverse">
+		<div class="spotlight">
 			<div class="spot-copy">
 				<div class="spot-kicker">Personal Cloud <span class="badge">Preview</span></div>
 				<h2>An optional cloud you own and control.</h2>
 				<p>
-					Want a web companion or sync across devices without handing your tasks to a third-party SaaS? Deploy a
+					Want a web companion or sync across devices without handing your tasks to a third-party service? Deploy a
 					private copy into your own Cloudflare account, or stay completely local.
 				</p>
 				<a class="guide-link" href="/docs/tasks/personal-cloud/">Read the Personal Cloud guide →</a>
@@ -262,4 +313,9 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 			}
 		</ul>
 	</section>
+
+	<p class="wrap trademark-note">
+		GTD and Getting Things Done are registered trademarks of the David Allen Company. Openza Tasks is not affiliated
+		with or endorsed by the David Allen Company.
+	</p>
 </Site>

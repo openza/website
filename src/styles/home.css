@@ -1024,3 +1024,23 @@ h1 {
 		transition: none;
 	}
 }
+
+/* Tasks page: real screenshots in spotlights, and the trademark note */
+
+.spot-visual.shot-frame img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.trademark-note {
+	margin: 0 auto;
+	padding-bottom: 48px;
+	font-size: 12.5px;
+	color: var(--muted);
+}
+
+.split-hero h1.long-title {
+	max-width: 20ch;
+	font-size: clamp(32px, 3.5vw, 44px);
+}
