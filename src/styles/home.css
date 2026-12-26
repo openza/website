@@ -1024,3 +1024,70 @@ h1 {
 		transition: none;
 	}
 }
+
+/* Tasks page: real screenshots in spotlights, and the trademark note */
+
+.spot-visual.shot-frame img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.trademark-note {
+	margin: 0 auto;
+	padding-bottom: 48px;
+	font-size: 12.5px;
+	color: var(--muted);
+}
+
+.split-hero h1.long-title {
+	max-width: 20ch;
+	font-size: clamp(32px, 3.5vw, 44px);
+}
+
+.nowrap {
+	white-space: nowrap;
+}
+
+/* Tasks page: the full window sits under the headline so its text stays readable. */
+.split-hero.wide-shot {
+	grid-template-columns: minmax(0, 1fr);
+	padding-bottom: 72px;
+}
+
+.split-hero .todo-callout {
+	margin: 18px 0 0;
+	font-weight: 600;
+}
+
+/* Tasks page: a shortened real command line run by an AI assistant. */
+.agent-run {
+	border: 1px solid var(--line-strong);
+	border-radius: var(--radius);
+	background: var(--card);
+	box-shadow: var(--shadow-frame);
+	padding: 18px;
+	min-width: 0;
+}
+
+.agent-run .ask {
+	margin: 0 0 12px;
+	font-weight: 700;
+}
+
+.agent-run pre {
+	margin: 0;
+	overflow-x: auto;
+	font-size: 13px;
+	line-height: 1.7;
+}
+
+.agent-run .reply {
+	margin: 14px 0 0;
+}
+
+.agent-run .note {
+	margin: 10px 0 0;
+	font-size: 13px;
+	opacity: 0.7;
+}

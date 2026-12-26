@@ -28,7 +28,7 @@ export interface App {
 
 const microsoftStore = (id: string) => `https://apps.microsoft.com/detail/${id}`;
 
-export const tasksLinuxPackageVersion = '1.7.2';
+export const tasksLinuxPackageVersion = '2.0.0';
 const tasksReleaseAsset = (file: string) =>
 	`https://github.com/openza/tasks/releases/download/v${tasksLinuxPackageVersion}/${file}`;
 
@@ -37,10 +37,16 @@ export const apps: App[] = [
 		id: 'tasks',
 		name: 'Openza Tasks',
 		icon: '/tasks.svg',
-		tagline: 'A simple local-first task app that grows with you, with an optional cloud you control (preview).',
+		tagline: 'A simple, native, local-first to-do app for Windows and Linux.',
 		source: 'https://github.com/openza/tasks',
 		install: 'docs/tasks/install',
 		downloads: [
+			{ platform: 'Windows', store: 'Microsoft Store', href: microsoftStore('9NQGDKXGRGF8') },
+			{
+				platform: 'Linux',
+				store: 'Snap Store · 64-bit Intel/AMD',
+				href: 'https://snapcraft.io/openza-tasks',
+			},
 			{
 				platform: 'Linux (.deb)',
 				store: 'Debian / Ubuntu · 64-bit Intel/AMD',
@@ -51,12 +57,6 @@ export const apps: App[] = [
 				store: 'Fedora / RHEL · 64-bit Intel/AMD',
 				href: tasksReleaseAsset(`openza-tasks-${tasksLinuxPackageVersion}-1.x86_64.rpm`),
 			},
-			{
-				platform: 'Linux',
-				store: 'Snap Store · 64-bit Intel/AMD',
-				href: 'https://snapcraft.io/openza-tasks',
-			},
-			{ platform: 'Windows', store: 'Microsoft Store', href: microsoftStore('9NQGDKXGRGF8') },
 		],
 		features: [
 			{ doc: 'docs/tasks/working-with-tasks' },
