@@ -72,7 +72,7 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 				}
 			</div>
 
-			<p class="trust-line">Free and open source · No account required · MIT license</p>
+			<p class="trust-line">Free and open source · No account required</p>
 			<p class="links">
 				<a href={docsHref(app.install)}>Install help</a>
 				<a href="/docs/tasks/">Docs</a>
@@ -152,8 +152,8 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 						</div>
 						<div class="spot-item">
 							<div>
-								<strong>Credentials stay on your desktop</strong>
-								<span class="sub">Stored in your OS credential store—never sent to Openza servers.</span>
+								<strong>Your sign-ins stay on your computer</strong>
+								<span class="sub">They are never sent to Openza.</span>
 							</div>
 						</div>
 					</div>
@@ -204,6 +204,69 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 
 		<div class="spotlight">
 			<div class="spot-copy">
+				<div class="spot-kicker">Details when you need them</div>
+				<h2>Checklists inside tasks, in light or dark.</h2>
+				<p>
+					Add a checklist to a task and tick it off as you go. When it grows, turn the task into a project. Select
+					several tasks at once to change them together, and Undo brings back what you just finished or deleted.
+				</p>
+			</div>
+			<div class="spot-visual shot-frame">
+				<img
+					src="/images/tasks/dark-next-actions-checklist.webp"
+					alt="Next Actions in dark mode with a task open, showing its checklist"
+					width="1600"
+					height="900"
+					loading="lazy"
+				/>
+			</div>
+		</div>
+
+		<div class="spotlight reverse">
+			<div class="spot-copy">
+				<div class="spot-kicker">Your tasks are yours</div>
+				<h2>One open file on your own computer.</h2>
+				<p>
+					Your tasks live in one file on your computer, in an open format, and Settings shows exactly where it is. Make
+					restore points, export a backup file, back up to OneDrive if you like, or export your tasks as plain text. Deleted tasks stay in Recently deleted for 30 days.
+				</p>
+				<a class="guide-link" href="/docs/tasks/backup/">Read the backup guide →</a>
+			</div>
+			<div class="spot-visual">
+				<div class="spot-panel">
+					<div class="spot-stack">
+						<div class="spot-item">
+							<div>
+								<strong>One file on your computer</strong>
+								<span class="sub">In an open format. Settings shows where it is.</span>
+							</div>
+							<span class="pill accent">Your computer</span>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong>Restore points and backup files</strong>
+								<span class="sub">Restore any backup from one list, even one from another computer.</span>
+							</div>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong>Optional OneDrive backup</strong>
+								<span class="sub">Encrypt backups with a passphrase if you like.</span>
+							</div>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong>Plain text import and export</strong>
+								<span class="sub">Take your tasks anywhere, as Markdown.</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="spotlight">
+			<div class="spot-copy">
 				<div class="spot-kicker">Command line</div>
 				<h2>Your tasks, from the command line.</h2>
 				<p>
@@ -246,75 +309,10 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 
 		<div class="spotlight reverse">
 			<div class="spot-copy">
-				<div class="spot-kicker">Details when you need them</div>
-				<h2>Checklists inside tasks, in light or dark.</h2>
-				<p>
-					Add a checklist to a task and tick it off as you go. When it grows, turn the task into a project. Select
-					several tasks at once to change them together, and Undo brings back what you just finished or deleted.
-				</p>
-			</div>
-			<div class="spot-visual shot-frame">
-				<img
-					src="/images/tasks/dark-next-actions-checklist.webp"
-					alt="Next Actions in dark mode with a task open, showing its checklist"
-					width="1600"
-					height="900"
-					loading="lazy"
-				/>
-			</div>
-		</div>
-
-		<div class="spotlight">
-			<div class="spot-copy">
-				<div class="spot-kicker">Your tasks are yours</div>
-				<h2>One open file on your own computer.</h2>
-				<p>
-					Your tasks live in one SQLite file on your computer, and Settings shows exactly where it is. Make
-					restore points, export a backup file, back up to OneDrive if you like, or export your tasks as
-					Markdown. Deleted tasks stay in Recently deleted for 30 days.
-				</p>
-				<a class="guide-link" href="/docs/tasks/backup/">Read the backup guide →</a>
-			</div>
-			<div class="spot-visual">
-				<div class="spot-panel">
-					<div class="spot-stack">
-						<div class="spot-item">
-							<div>
-								<strong>One local database</strong>
-								<span class="sub">A single SQLite file. Open data folder shows it.</span>
-							</div>
-							<span class="pill accent">Your computer</span>
-						</div>
-						<div class="spot-item">
-							<div>
-								<strong>Restore points and backup files</strong>
-								<span class="sub">Restore any backup from one list, even one from another computer.</span>
-							</div>
-						</div>
-						<div class="spot-item">
-							<div>
-								<strong>Optional OneDrive backup</strong>
-								<span class="sub">Encrypt backups with a passphrase if you like.</span>
-							</div>
-						</div>
-						<div class="spot-item">
-							<div>
-								<strong>Markdown import and export</strong>
-								<span class="sub">Take your tasks anywhere as plain text.</span>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<div class="spotlight reverse">
-			<div class="spot-copy">
 				<div class="spot-kicker">Personal Cloud <span class="badge">Preview</span></div>
 				<h2>An optional cloud you own and control.</h2>
 				<p>
-					Want a web companion or sync across devices without handing your tasks to a third-party service? Deploy a
-					private copy into your own Cloudflare account, or stay completely local.
+					Want your tasks in a web browser too, without handing them to another task service? Set up a private copy in your own Cloudflare account, or keep them only on your computer.
 				</p>
 				<a class="guide-link" href="/docs/tasks/personal-cloud/">Read the Personal Cloud guide →</a>
 			</div>
@@ -324,14 +322,14 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 						<div class="spot-item">
 							<div>
 								<strong>Runs in your Cloudflare account</strong>
-								<span class="sub">One Worker and D1 database. Openza never hosts your tasks.</span>
+								<span class="sub">Openza never hosts your tasks.</span>
 							</div>
 							<span class="badge">Preview</span>
 						</div>
 						<div class="spot-item">
 							<div>
-								<strong>Passkey sign-in and desktop pairing</strong>
-								<span class="sub">Revoke lost devices anytime from Web Settings.</span>
+								<strong>Sign in with a passkey</strong>
+								<span class="sub">Remove a lost device at any time.</span>
 							</div>
 						</div>
 					</div>

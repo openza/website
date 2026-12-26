@@ -28,7 +28,7 @@ export interface App {
 
 const microsoftStore = (id: string) => `https://apps.microsoft.com/detail/${id}`;
 
-export const tasksLinuxPackageVersion = '1.7.2';
+export const tasksLinuxPackageVersion = '2.0.0';
 const tasksReleaseAsset = (file: string) =>
 	`https://github.com/openza/tasks/releases/download/v${tasksLinuxPackageVersion}/${file}`;
 
