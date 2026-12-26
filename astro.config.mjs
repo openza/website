@@ -30,6 +30,7 @@ export default defineConfig({
 						{ label: 'Install', slug: 'docs/tasks/install' },
 						{ label: 'Getting around', slug: 'docs/tasks/getting-around' },
 						{ label: 'Working with tasks', slug: 'docs/tasks/working-with-tasks' },
+						{ label: 'GTD with Openza', slug: 'docs/tasks/gtd' },
 						{ label: 'Spaces, projects and labels', slug: 'docs/tasks/organize' },
 						{ label: 'Connected apps', slug: 'docs/tasks/connected-apps' },
 						{ label: 'GitHub issues', slug: 'docs/tasks/github-issues' },
