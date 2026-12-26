@@ -10,7 +10,6 @@ const extraDocs = [
 	'docs/tasks/github-issues',
 	'docs/tasks/backup',
 	'docs/tasks/markdown',
-	'docs/tasks/command-line',
 ];
 
 const extraFeatures = await Promise.all(
@@ -131,6 +130,7 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 					both ways with Todoist, and finishing a To Do task in Openza finishes it there too.
 				</p>
 				<a class="guide-link" href="/docs/tasks/connected-apps/">See how connected apps work →</a>
+				<br />
 				<a class="guide-link" href="/tasks/from-microsoft-to-do/">Moving from Microsoft To Do →</a>
 			</div>
 			<div class="spot-visual">
@@ -204,6 +204,48 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 
 		<div class="spotlight">
 			<div class="spot-copy">
+				<div class="spot-kicker">Command line</div>
+				<h2>Your tasks, from the command line.</h2>
+				<p>
+					Add, find and finish tasks from your terminal or scripts. AI assistants that can run commands, like Claude
+					Code, can use it too, with no MCP server to set up. It comes free with the app.
+				</p>
+				<a class="guide-link" href="/docs/tasks/command-line/">Read the command line guide →</a>
+			</div>
+			<div class="spot-visual">
+				<div class="spot-panel">
+					<div class="spot-stack">
+						<div class="spot-item">
+							<div>
+								<strong><code>{'openza task add "Call the plumber" --status next'}</code></strong>
+								<span class="sub">Add a task</span>
+							</div>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong><code>{'openza task list --view next'}</code></strong>
+								<span class="sub">See your next actions</span>
+							</div>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong><code>{'openza search plumber'}</code></strong>
+								<span class="sub">Find a task by title or notes</span>
+							</div>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong><code>{'openza task complete TASK_ID'}</code></strong>
+								<span class="sub">Finish it</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="spotlight reverse">
+			<div class="spot-copy">
 				<div class="spot-kicker">Details when you need them</div>
 				<h2>Checklists inside tasks, in light or dark.</h2>
 				<p>
@@ -222,7 +264,7 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 			</div>
 		</div>
 
-		<div class="spotlight reverse">
+		<div class="spotlight">
 			<div class="spot-copy">
 				<div class="spot-kicker">Your tasks are yours</div>
 				<h2>One open file on your own computer.</h2>
@@ -266,7 +308,7 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 			</div>
 		</div>
 
-		<div class="spotlight">
+		<div class="spotlight reverse">
 			<div class="spot-copy">
 				<div class="spot-kicker">Personal Cloud <span class="badge">Preview</span></div>
 				<h2>An optional cloud you own and control.</h2>

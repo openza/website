@@ -3,7 +3,14 @@ title: Command line
 description: Use the Openza command-line interface on the same tasks as the app.
 ---
 
-The Linux packages (`.deb`, `.rpm`, and Snap) include a command-line interface that works on the same task database as the desktop app.
+The Windows app and the Linux packages (`.deb`, `.rpm`, and Snap) include a command-line interface that works on the same task database as the desktop app. It works while the app is closed. AI assistants that can run commands can use it too, with no MCP server to set up.
+
+On Windows, install Openza Tasks from the Microsoft Store and open it once. Then run `openza` in a terminal:
+
+```powershell
+openza status
+openza task list
+```
 
 On `.deb` and `.rpm` installs, run `openza` directly:
 
@@ -30,11 +37,12 @@ openza search <query>
 openza task list | show | add | update | complete | reopen | delete
 openza space list
 openza project list
+openza restore-point create
 openza label list
 openza sync status
 openza sync run
 ```
 
-Every command accepts `--format text`, `--format json`, or `--format tsv`. JSON output is versioned, so scripts can rely on it. Deleting a task requires `--yes`.
+Every command accepts `--format text`, `--format json`, or `--format tsv`. JSON output is versioned, so scripts can rely on it. Deleted tasks go to Recently deleted. Removing a task permanently, or a task together with its subtasks, requires `--yes`. Run `openza restore-point create` before a large change.
 
 The full reference, including exit codes and output formats, is in the [CLI documentation](https://github.com/openza/tasks/blob/main/docs/cli.md).
