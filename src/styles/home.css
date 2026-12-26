@@ -1048,3 +1048,9 @@ h1 {
 .nowrap {
 	white-space: nowrap;
 }
+
+/* Tasks page: the full window sits under the headline so its text stays readable. */
+.split-hero.wide-shot {
+	grid-template-columns: minmax(0, 1fr);
+	padding-bottom: 72px;
+}
