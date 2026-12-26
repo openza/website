@@ -1,0 +1,164 @@
+---
+import Site from '../../layouts/Site.astro';
+import { apps } from '../../data/apps';
+
+const app = apps.find((entry) => entry.id === 'tasks');
+if (!app) throw new Error('Missing app configuration: tasks');
+
+const windows = app.downloads.find((d) => d.platform === 'Windows');
+if (!windows) throw new Error('Openza Tasks: expected a Windows download');
+
+const comesOver = [
+	['Lists', 'Each list becomes a project, in the Space you choose.'],
+	['Open tasks', 'Titles, notes and importance. Notes sit in a To Do section at the bottom of the task.'],
+	['Steps', 'They become subtasks.'],
+	['Due dates', 'They become deadlines.'],
+	['Categories', 'They become labels.'],
+	['Reminder times', 'Saved on the task. Openza does not show reminder notifications yet.'],
+];
+
+const staysBehind = [
+	['Repeats', 'A repeating task arrives once, without its repeat. Set the repeat again in Openza.'],
+	['Attached files and links', 'Save the ones you need before To Do goes.'],
+	['Sharing', 'Openza has no shared lists. You get your own copy of the tasks.'],
+	['My Day', 'Plan your day again with Today and Calendar.'],
+	['Finished tasks', 'They wait under Connected tasks. Add the ones you want to keep.'],
+];
+---
+
+<Site
+	title="Moving from Microsoft To Do to Openza Tasks"
+	description="Microsoft To Do retires on 30 June 2027. Openza Tasks, a free desktop app for Windows and Linux, brings your lists in as projects."
+	ogImage="/images/og-tasks.png"
+>
+	<section class="wrap split-hero">
+		<div>
+			<div class="product-eyebrow">
+				<img src={app.icon} alt="" width="28" height="28" />
+				<span>{app.name}</span>
+			</div>
+			<h1 class="long-title">Moving from Microsoft To Do?</h1>
+			<p class="lede">
+				Using it for GTD? It closes on 30 June 2027. Openza brings your lists in. Openza Tasks is a free and
+				open-source to-do app for Windows and Linux that keeps your tasks on your own computer.
+			</p>
+			<div class="cta-row">
+				<a class="btn-cta primary" href={windows.href}>
+					<span class="btn-meta">
+						<span class="platform">{windows.platform}</span>
+						<span class="store-sub">{windows.store}</span>
+					</span>
+				</a>
+				<a class="btn-cta secondary" href="/tasks/">
+					<span class="btn-meta">
+						<span class="platform">Linux and more</span>
+						<span class="store-sub">About Openza Tasks</span>
+					</span>
+				</a>
+			</div>
+			<p class="trust-line">Desktop only. No phone app and no shared lists.</p>
+		</div>
+
+		<div class="shot-frame">
+			<img
+				src="/images/tasks/light-projects-review.webp"
+				alt="The Projects page: a list of projects with the tasks of the selected project beside it"
+				width="1600"
+				height="900"
+			/>
+		</div>
+	</section>
+
+	<section class="wrap spotlights" aria-label="How to move">
+		<div class="spotlight">
+			<div class="spot-copy">
+				<div class="spot-kicker">How to move</div>
+				<h2>Sign in, choose your lists, add your tasks.</h2>
+				<p>
+					Your tasks are only yours to keep once you add them. Signing in shows them, and the last step copies them
+					into Openza.
+				</p>
+				<a class="guide-link" href="/docs/tasks/connected-apps/">Read the connected apps guide →</a>
+			</div>
+			<div class="spot-visual">
+				<div class="spot-panel">
+					<div class="spot-stack">
+						<div class="spot-item">
+							<div>
+								<strong>1. Sign in</strong>
+								<span class="sub">Settings, Connected apps, Microsoft To Do, Connect.</span>
+							</div>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong>2. Choose “Bring in my To Do lists as projects”</strong>
+								<span class="sub">Pick a Space and a project for each list, or skip it.</span>
+							</div>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong>3. Select “Add open tasks”</strong>
+								<span class="sub">The tasks are now in Openza, on your computer.</span>
+							</div>
+						</div>
+						<div class="spot-item">
+							<div>
+								<strong>4. Keep connected, or disconnect</strong>
+								<span class="sub">
+									Stay connected while you still use To Do elsewhere. New To Do tasks wait for you to add them.
+								</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="wrap more-band" aria-labelledby="comes-over-title">
+		<h2 id="comes-over-title" class="section-label">What comes over</h2>
+		<ul class="more-grid">
+			{
+				comesOver.map(([title, text]) => (
+					<li class="more-card">
+						<h3>{title}</h3>
+						<p>{text}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="wrap more-band" aria-labelledby="stays-behind-title">
+		<h2 id="stays-behind-title" class="section-label">What does not come over</h2>
+		<ul class="more-grid">
+			{
+				staysBehind.map(([title, text]) => (
+					<li class="more-card">
+						<h3>{title}</h3>
+						<p>{text}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="wrap spotlights" aria-label="After June 2027">
+		<div class="spotlight">
+			<div class="spot-copy">
+				<div class="spot-kicker">After June 2027</div>
+				<h2>Tasks you added stay with you.</h2>
+				<p>
+					They are ordinary Openza tasks in a file on your own computer, so they do not depend on Microsoft. Add your
+					tasks before 30 June 2027.
+				</p>
+				<a class="guide-link" href="/docs/tasks/backup/">Read the backup guide →</a>
+			</div>
+		</div>
+	</section>
+
+	<p class="wrap trademark-note">
+		Microsoft To Do is a Microsoft product. GTD is a registered trademark of the David Allen Company. Openza Tasks is
+		not affiliated with or endorsed by either company.
+	</p>
+</Site>
