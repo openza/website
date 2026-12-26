@@ -1,24 +1,9 @@
 ---
-import { getEntry } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import { apps, docsHref } from '../../data/apps';
 
 const app = apps.find((entry) => entry.id === 'tasks');
 if (!app) throw new Error('Missing app configuration: tasks');
-
-const extraDocs = [
-	'docs/tasks/github-issues',
-	'docs/tasks/backup',
-	'docs/tasks/markdown',
-];
-
-const extraFeatures = await Promise.all(
-	extraDocs.map(async (doc) => {
-		const entry = await getEntry('docs', doc);
-		if (!entry) throw new Error(`Openza Tasks: missing guide page ${doc}`);
-		return { doc, title: entry.data.title, description: entry.data.description };
-	}),
-);
 
 const hasLinux = app.downloads.some((d) => d.platform.startsWith('Linux'));
 const hasWindows = app.downloads.some((d) => d.platform === 'Windows');
@@ -72,6 +57,9 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 				}
 			</div>
 
+			<p class="todo-callout">
+				<a href="/tasks/from-microsoft-to-do/">Microsoft To Do closes on 30 June 2027. Bring your lists to Openza →</a>
+			</p>
 			<p class="trust-line">Free and open source · No account required</p>
 			<p class="links">
 				<a href={docsHref(app.install)}>Install help</a>
@@ -101,14 +89,9 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 	<section class="wrap spotlights" aria-label="What Openza Tasks does">
 		<div class="spotlight">
 			<div class="spot-copy">
-				<div class="spot-kicker">A native desktop app</div>
 				<h2>Not a web page in a window.</h2>
-				<p>
-					Every task has one circle: it shows the task's status, and one click finishes it. Open a task and it
-					reads like a page beside your list, with your notes as formatted text. Press F1 to see every keyboard
-					shortcut.
-				</p>
-				<a class="guide-link" href="/docs/tasks/working-with-tasks/">Read the daily workflow guide →</a>
+				<p>A native desktop app where every task has one circle, and one click finishes it.</p>
+				<a class="guide-link" href="/docs/tasks/working-with-tasks/">How it works →</a>
 			</div>
 			<div class="spot-visual shot-frame">
 				<img
@@ -123,52 +106,28 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 
 		<div class="spotlight reverse">
 			<div class="spot-copy">
-				<div class="spot-kicker">All your tasks in one place</div>
-				<h2>Bring in Todoist and Microsoft To Do.</h2>
-				<p>
-					Already have tasks in Todoist or Microsoft To Do? Bring them in and keep working in Openza. Changes go
-					both ways with Todoist, and finishing a To Do task in Openza finishes it there too.
-				</p>
-				<a class="guide-link" href="/docs/tasks/connected-apps/">See how connected apps work →</a>
+				<h2>All your tasks in one place.</h2>
+				<p>Bring in Todoist and Microsoft To Do, and keep working in Openza.</p>
+				<a class="guide-link" href="/docs/tasks/connected-apps/">Connected apps →</a>
 				<br />
 				<a class="guide-link" href="/tasks/from-microsoft-to-do/">Moving from Microsoft To Do →</a>
 			</div>
-			<div class="spot-visual">
-				<div class="spot-panel">
-					<div class="spot-stack">
-						<div class="spot-item">
-							<div>
-								<strong>Todoist</strong>
-								<span class="sub">Sync tasks, completions, reopens, and title edits</span>
-							</div>
-							<span class="status-connected"><span class="status-dot"></span>Connected</span>
-						</div>
-						<div class="spot-item">
-							<div>
-								<strong>Microsoft To Do</strong>
-								<span class="sub">Import lists and write completions back</span>
-							</div>
-							<span class="status-connected"><span class="status-dot"></span>Connected</span>
-						</div>
-						<div class="spot-item">
-							<div>
-								<strong>Your sign-ins stay on your computer</strong>
-								<span class="sub">They are never sent to Openza.</span>
-							</div>
-						</div>
-					</div>
-				</div>
+			<div class="spot-visual shot-frame">
+				<img
+					src="/images/tasks/close-connected.webp"
+					alt="Tasks from Todoist and Microsoft To Do waiting to be added"
+					width="1038"
+					height="1150"
+					loading="lazy"
+				/>
 			</div>
 		</div>
 
 		<div class="spotlight">
 			<div class="spot-copy">
-				<div class="spot-kicker">Plan your day and week</div>
-				<h2>Drag tasks onto a day and a time.</h2>
-				<p>
-					See what's on Today and what's overdue. Plan your week in Calendar by dragging tasks onto a day, and
-					repeat tasks on the days you choose, or a set time after you finish.
-				</p>
+				<h2>Plan your day and week.</h2>
+				<p>Drag tasks onto a day and a time in Calendar.</p>
+				<a class="guide-link" href="/docs/tasks/getting-around/">Getting around →</a>
 			</div>
 			<div class="spot-visual shot-frame">
 				<img
@@ -183,13 +142,9 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 
 		<div class="spotlight reverse">
 			<div class="spot-copy">
-				<div class="spot-kicker">Works great for GTD</div>
-				<h2>Next, Waiting For, Someday and your projects.</h2>
-				<p>
-					Give each task a status, keep work and home apart with Spaces, and use labels for anything else. Review
-					every project with its tasks beside it, and see at a glance which projects have no next step.
-				</p>
-				<a class="guide-link" href="/docs/tasks/organize/">Explore Spaces, projects and labels →</a>
+				<h2>Works great for GTD.</h2>
+				<p>Next, Waiting For, Someday, and every project beside its tasks.</p>
+				<a class="guide-link" href="/docs/tasks/organize/">Spaces, projects and labels →</a>
 			</div>
 			<div class="spot-visual shot-frame">
 				<img
@@ -204,19 +159,16 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 
 		<div class="spotlight">
 			<div class="spot-copy">
-				<div class="spot-kicker">Details when you need them</div>
-				<h2>Checklists inside tasks, in light or dark.</h2>
-				<p>
-					Add a checklist to a task and tick it off as you go. When it grows, turn the task into a project. Select
-					several tasks at once to change them together, and Undo brings back what you just finished or deleted.
-				</p>
+				<h2>Your tasks are yours.</h2>
+				<p>One file on your computer, in an open format, with backups you control.</p>
+				<a class="guide-link" href="/docs/tasks/backup/">Backup guide →</a>
 			</div>
 			<div class="spot-visual shot-frame">
 				<img
-					src="/images/tasks/close-checklist.webp"
-					alt="A task with a checklist, two of four items ticked"
-					width="1024"
-					height="647"
+					src="/images/tasks/close-backup.webp"
+					alt="Backup settings showing where the task file is, with restore points and backup export"
+					width="1072"
+					height="288"
 					loading="lazy"
 				/>
 			</div>
@@ -224,115 +176,28 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 
 		<div class="spotlight reverse">
 			<div class="spot-copy">
-				<div class="spot-kicker">Your tasks are yours</div>
-				<h2>One open file on your own computer.</h2>
-				<p>
-					Your tasks live in one file on your computer, in an open format, and Settings shows exactly where it is. Make
-					restore points, export a backup file, back up to OneDrive if you like, or export your tasks as plain text. Deleted tasks stay in Recently deleted for 30 days.
-				</p>
-				<a class="guide-link" href="/docs/tasks/backup/">Read the backup guide →</a>
+				<h2>Works with your AI assistant.</h2>
+				<p>A free app with its own command line, so assistants that can run commands, like Claude Code, can add, find and review your tasks with no MCP server to set up.</p>
+				<a class="guide-link" href="/docs/tasks/command-line/">Command line guide →</a>
 			</div>
 			<div class="spot-visual">
-				<div class="spot-panel">
-					<div class="spot-stack">
-						<div class="spot-item">
-							<div>
-								<strong>One file on your computer</strong>
-								<span class="sub">In an open format. Settings shows where it is.</span>
-							</div>
-							<span class="pill accent">Your computer</span>
-						</div>
-						<div class="spot-item">
-							<div>
-								<strong>Restore points and backup files</strong>
-								<span class="sub">Restore any backup from one list, even one from another computer.</span>
-							</div>
-						</div>
-						<div class="spot-item">
-							<div>
-								<strong>Optional OneDrive backup</strong>
-								<span class="sub">Encrypt backups with a passphrase if you like.</span>
-							</div>
-						</div>
-						<div class="spot-item">
-							<div>
-								<strong>Plain text import and export</strong>
-								<span class="sub">Take your tasks anywhere, as Markdown.</span>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<div class="spotlight">
-			<div class="spot-copy">
-				<div class="spot-kicker">Command line</div>
-				<h2>Your tasks, from the command line.</h2>
-				<p>
-					A free app with its own command line. No paid plan, no limits. Add, find and finish tasks from your terminal or scripts. AI assistants that can run commands, like Claude
-					Code, can use it too, with no MCP server to set up.
-				</p>
-				<a class="guide-link" href="/docs/tasks/command-line/">Read the command line guide →</a>
-			</div>
-			<div class="spot-visual">
-				<div class="spot-panel">
-					<div class="spot-stack">
-						<div class="spot-item">
-							<div>
-								<strong><code>{'openza task add "Call the plumber" --status next'}</code></strong>
-								<span class="sub">Add a task</span>
-							</div>
-						</div>
-						<div class="spot-item">
-							<div>
-								<strong><code>{'openza task list --view next'}</code></strong>
-								<span class="sub">See your next actions</span>
-							</div>
-						</div>
-						<div class="spot-item">
-							<div>
-								<strong><code>{'openza search plumber'}</code></strong>
-								<span class="sub">Find a task by title or notes</span>
-							</div>
-						</div>
-						<div class="spot-item">
-							<div>
-								<strong><code>{'openza task complete TASK_ID'}</code></strong>
-								<span class="sub">Finish it</span>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<div class="spotlight reverse">
-			<div class="spot-copy">
-				<div class="spot-kicker">Personal Cloud <span class="badge">Preview</span></div>
-				<h2>An optional cloud you own and control.</h2>
-				<p>
-					Want your tasks in a web browser too, without handing them to another task service? Set up a private copy in your own Cloudflare account, or keep them only on your computer.
-				</p>
-				<a class="guide-link" href="/docs/tasks/personal-cloud/">Read the Personal Cloud guide →</a>
-			</div>
-			<div class="spot-visual">
-				<div class="spot-panel">
-					<div class="spot-stack">
-						<div class="spot-item">
-							<div>
-								<strong>Runs in your Cloudflare account</strong>
-								<span class="sub">Openza never hosts your tasks.</span>
-							</div>
-							<span class="badge">Preview</span>
-						</div>
-						<div class="spot-item">
-							<div>
-								<strong>Sign in with a passkey</strong>
-								<span class="sub">Remove a lost device at any time.</span>
-							</div>
-						</div>
-					</div>
+				<div class="agent-run" role="img" aria-label="An AI assistant doing a weekly review with the openza command line on made-up tasks">
+					<p class="ask">Do my weekly review.</p>
+					<pre>$ openza task list --view overdue
+Renew passport                      next
+$ openza task list --view inbox
+Idea: herb shelf by the window      inbox
+Call the bank about the card        inbox
+$ openza task list --view waiting
+Passport photos from the shop       waiting
+Get three quotes from contractors   waiting
+$ openza project list --format json
+…"name": "Learn Spanish", …"next": 0 …</pre>
+					<p class="reply">
+						Renew passport is overdue. Two new items are in your Inbox to sort, and you are waiting on two. Learn
+						Spanish has no next action. What should its next step be?
+					</p>
+					<p class="note">A real run on made-up tasks, shortened.</p>
 				</div>
 			</div>
 		</div>
@@ -341,17 +206,34 @@ if (!hasLinux || !hasWindows) throw new Error('Openza Tasks: expected Linux and 
 	<section class="wrap more-band" aria-labelledby="also-included-title">
 		<h2 id="also-included-title" class="section-label">Also included</h2>
 		<ul class="more-grid">
-			{
-				extraFeatures.map((feature) => (
-					<li>
-						<a class="more-card" href={docsHref(feature.doc)}>
-							<h3>{feature.title}</h3>
-							<p>{feature.description}</p>
-							<span class="more">Read the guide</span>
-						</a>
-					</li>
-				))
-			}
+			<li>
+				<a class="more-card" href="/docs/tasks/working-with-tasks/">
+					<h3>Checklists</h3>
+					<p>Add a checklist inside a task and tick it off.</p>
+					<span class="more">Read the guide</span>
+				</a>
+			</li>
+			<li>
+				<a class="more-card" href="/docs/tasks/personal-cloud/">
+					<h3>Personal Cloud <span class="badge">Preview</span></h3>
+					<p>Your tasks in a web browser, from your own Cloudflare account.</p>
+					<span class="more">Read the guide</span>
+				</a>
+			</li>
+			<li>
+				<a class="more-card" href="/docs/tasks/backup/">
+					<h3>Backup and recovery</h3>
+					<p>Restore points, backup files, OneDrive and Markdown export.</p>
+					<span class="more">Read the guide</span>
+				</a>
+			</li>
+			<li>
+				<a class="more-card" href="/docs/tasks/github-issues/">
+					<h3>GitHub issues</h3>
+					<p>Turn a task into a GitHub issue.</p>
+					<span class="more">Read the guide</span>
+				</a>
+			</li>
 		</ul>
 	</section>
 
