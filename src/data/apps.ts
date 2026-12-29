@@ -32,6 +32,9 @@ export const tasksLinuxPackageVersion = '2.0.0';
 const tasksReleaseAsset = (file: string) =>
 	`https://github.com/openza/tasks/releases/download/v${tasksLinuxPackageVersion}/${file}`;
 
+export const readerLinuxPackageVersion = '1.2.1';
+const readerPackage = (path: string) => `https://packages.openza.org/${path}`;
+
 export const apps: App[] = [
 	{
 		id: 'tasks',
@@ -74,10 +77,24 @@ export const apps: App[] = [
 		id: 'reader',
 		name: 'Openza Reader',
 		icon: '/reader.svg',
-		tagline: 'A native Markdown reader for Windows.',
+		tagline: 'A native Markdown reader for Windows and Linux.',
 		source: 'https://github.com/openza/reader',
 		install: 'docs/reader/getting-started/installation',
-		downloads: [{ platform: 'Windows', store: 'Microsoft Store', href: microsoftStore('9NNPMN0JSSW5') }],
+		downloads: [
+			{ platform: 'Windows', store: 'Microsoft Store', href: microsoftStore('9NNPMN0JSSW5') },
+			{
+				platform: 'Linux (.deb)',
+				store: 'Debian / Ubuntu · 64-bit Intel/AMD',
+				href: readerPackage(
+					`apt/pool/main/o/openza-reader/openza-reader_${readerLinuxPackageVersion}_amd64.deb`,
+				),
+			},
+			{
+				platform: 'Linux (.rpm)',
+				store: 'Fedora · 64-bit Intel/AMD',
+				href: readerPackage(`rpm/x86_64/packages/openza-reader-${readerLinuxPackageVersion}-1.x86_64.rpm`),
+			},
+		],
 		features: [
 			{ doc: 'docs/reader/getting-started/reading-markdown' },
 			{ doc: 'docs/reader/features/markdown-rendering' },

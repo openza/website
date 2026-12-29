@@ -85,6 +85,9 @@ test('product pages show platform downloads and link features to their guides', 
 	assert.match(tasks, /href="https:\/\/github\.com\/openza\/tasks\/releases\/download\/v[^"]+\.deb"/);
 	assert.match(tasks, /href="https:\/\/github\.com\/openza\/tasks\/releases\/download\/v[^"]+\.rpm"/);
 	assert.match(tasks, /href="\/docs\/tasks\/personal-cloud\/"[\s\S]*?Preview/);
+	const reader = await readFile(dist + 'reader/index.html', 'utf8');
+	assert.match(reader, /href="https:\/\/packages\.openza\.org\/apt\/pool\/[^"]+\.deb"/);
+	assert.match(reader, /href="https:\/\/packages\.openza\.org\/rpm\/[^"]+\.rpm"/);
 	for (const app of ['reader', 'flow']) {
 		const html = await readFile(dist + app + '/index.html', 'utf8');
 		assert.match(html, /class="platform">Windows</);
