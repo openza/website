@@ -1,17 +1,40 @@
 ---
 title: Installation
-description: Install Openza Reader on Windows.
+description: Install Openza Reader on Windows or Linux.
 ---
 
-## Install from Microsoft Store
+## Windows
+
+### Install from the Microsoft Store
 
 [Install Openza Reader from the Microsoft Store](https://apps.microsoft.com/detail/9NNPMN0JSSW5?hl=en-us)
 
 The Microsoft Store installs updates automatically and lets you uninstall Reader from Windows Settings.
 
-## Requirements
+### Requirements
 
 - Windows 10 version 22H2 or later, or Windows 11
 - A 64-bit Windows PC
 
 After installation, open **Openza Reader** from the Start menu. You can also open a Markdown file from File Explorer and choose Openza Reader.
+
+## Linux
+
+Download the package for your system:
+
+- [Ubuntu or Debian (.deb)](https://packages.openza.org/apt/pool/main/o/openza-reader/openza-reader_1.2.1_amd64.deb)
+- [Fedora (.rpm)](https://packages.openza.org/rpm/x86_64/packages/openza-reader-1.2.1-1.x86_64.rpm)
+
+Open the downloaded file with your software installer, or install it from a terminal in your Downloads folder:
+
+```bash
+# Ubuntu or Debian
+sudo apt install ./openza-reader_1.2.1_amd64.deb
+
+# Fedora
+sudo dnf install ./openza-reader-1.2.1-1.x86_64.rpm
+```
+
+The package also adds the Openza package source, so later versions arrive with your system updates. Openza Tasks uses the same source.
+
+Reader needs a 64-bit Intel or AMD PC. The packages are tested on Ubuntu 24.04 and Fedora.
