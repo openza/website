@@ -45,7 +45,6 @@ export default defineConfig({
 					collapsed: true,
 					items: [
 						{ label: 'Overview', slug: 'docs/reader' },
-						{ label: 'Introduction', slug: 'docs/reader/getting-started/introduction' },
 						{ label: 'Installation', slug: 'docs/reader/getting-started/installation' },
 						{ label: 'Reading Markdown', slug: 'docs/reader/getting-started/reading-markdown' },
 						{ label: 'Markdown support', slug: 'docs/reader/features/markdown-rendering' },
@@ -58,7 +57,6 @@ export default defineConfig({
 					collapsed: true,
 					items: [
 						{ label: 'Overview', slug: 'docs/flow' },
-						{ label: 'Introduction', slug: 'docs/flow/getting-started/introduction' },
 						{ label: 'Installation', slug: 'docs/flow/getting-started/installation' },
 						{ label: 'Agent sessions', slug: 'docs/flow/features/agent-sessions' },
 						{ label: 'GitHub sign-in', slug: 'docs/flow/getting-started/github-token' },

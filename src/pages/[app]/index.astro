@@ -37,6 +37,17 @@ const platforms = app.downloads.map((download) => download.platform).join(' and 
 		</div>
 	</section>
 
+	{
+		app.screenshot && (
+			<div class="wrap product-shot">
+				<div class="shot-frame">
+					<img class="shot-light" src={app.screenshot.light} alt={app.screenshot.alt} width={app.screenshot.width} height={app.screenshot.height} />
+					<img class="shot-dark" src={app.screenshot.dark} alt={app.screenshot.alt} width={app.screenshot.width} height={app.screenshot.height} />
+				</div>
+			</div>
+		)
+	}
+
 	<section class="wrap apps" aria-labelledby="features-title">
 		<h2 id="features-title" class="section-label">Features</h2>
 		<ul class="feature-grid">

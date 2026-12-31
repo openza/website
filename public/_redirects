@@ -33,8 +33,8 @@
 /flow/getting-started/github-token/ /docs/flow/getting-started/github-token/ 301
 /flow/getting-started/installation /docs/flow/getting-started/installation/ 301
 /flow/getting-started/installation/ /docs/flow/getting-started/installation/ 301
-/flow/getting-started/introduction /docs/flow/getting-started/introduction/ 301
-/flow/getting-started/introduction/ /docs/flow/getting-started/introduction/ 301
+/flow/getting-started/introduction /docs/flow/ 301
+/flow/getting-started/introduction/ /docs/flow/ 301
 /flow/guides/notifications /docs/flow/guides/notifications/ 301
 /flow/guides/notifications/ /docs/flow/guides/notifications/ 301
 /flow/guides/reviewing-prs /docs/flow/guides/reviewing-prs/ 301
@@ -51,8 +51,8 @@
 /reader/features/security-model/ /docs/reader/features/security-model/ 301
 /reader/getting-started/installation /docs/reader/getting-started/installation/ 301
 /reader/getting-started/installation/ /docs/reader/getting-started/installation/ 301
-/reader/getting-started/introduction /docs/reader/getting-started/introduction/ 301
-/reader/getting-started/introduction/ /docs/reader/getting-started/introduction/ 301
+/reader/getting-started/introduction /docs/reader/ 301
+/reader/getting-started/introduction/ /docs/reader/ 301
 /reader/getting-started/reading-markdown /docs/reader/getting-started/reading-markdown/ 301
 /reader/getting-started/reading-markdown/ /docs/reader/getting-started/reading-markdown/ 301
 /tasks/backup /docs/tasks/backup/ 301
@@ -75,3 +75,9 @@
 /personal-cloud/ /docs/tasks/personal-cloud/ 301
 /tasks/working-with-tasks /docs/tasks/working-with-tasks/ 301
 /tasks/working-with-tasks/ /docs/tasks/working-with-tasks/ 301
+
+# Intro pages merged into each app's overview
+/docs/reader/getting-started/introduction /docs/reader/ 301
+/docs/reader/getting-started/introduction/ /docs/reader/ 301
+/docs/flow/getting-started/introduction /docs/flow/ 301
+/docs/flow/getting-started/introduction/ /docs/flow/ 301
