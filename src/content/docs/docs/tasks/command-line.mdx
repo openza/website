@@ -35,12 +35,12 @@ If both a `.deb`/`.rpm` package and the Snap are installed, `/usr/bin/openza` ta
 openza status
 openza search <query>
 openza task list | show | add | update | complete | reopen | delete
-openza space list
-openza project list
-openza restore-point create
-openza label list
-openza sync status
-openza sync run
+openza space list | create | rename | archive
+openza project list | create | rename | update | delete
+openza label list | create | update | rename | delete
+openza restore-point create | list | restore
+openza sync status | run | failed
+openza personal-cloud status | sync
 ```
 
 Every command accepts `--format text`, `--format json`, or `--format tsv`. JSON output is versioned, so scripts can rely on it. Deleted tasks go to Recently deleted. Removing a task permanently, or a task together with its subtasks, requires `--yes`. Run `openza restore-point create` before a large change.
