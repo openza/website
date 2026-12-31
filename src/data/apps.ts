@@ -24,6 +24,7 @@ export interface App {
 	install: string;
 	downloads: Download[];
 	features: Feature[];
+	screenshot?: { light: string; dark: string; alt: string; width: number; height: number };
 }
 
 const microsoftStore = (id: string) => `https://apps.microsoft.com/detail/${id}`;
@@ -78,6 +79,13 @@ export const apps: App[] = [
 		name: 'Openza Reader',
 		icon: '/reader.svg',
 		tagline: 'A native Markdown reader for Windows and Linux.',
+		screenshot: {
+			light: '/images/reader/reader-light.webp',
+			dark: '/images/reader/reader-dark.webp',
+			alt: 'Openza Reader showing a Markdown file, with its headings and recent files in the sidebar',
+			width: 2400,
+			height: 1360,
+		},
 		source: 'https://github.com/openza/reader',
 		install: 'docs/reader/getting-started/installation',
 		downloads: [

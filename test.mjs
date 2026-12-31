@@ -106,7 +106,7 @@ test('privacy and onboarding limitations remain explicit', async () => {
 	const cloud = await readFile(dist + 'docs/tasks/personal-cloud/index.html', 'utf8');
 	const privacy = await readFile(dist + 'privacy/index.html', 'utf8');
 	assert.match(cloud, /Personal Cloud is still a preview/);
-	assert.match(cloud, /OAuth client is public/);
+	assert.match(cloud, /keep a backup of your tasks/);
 	assert.match(privacy, /https:\/\/github\.com\/openza\/personal-cloud/);
 	assert.match(privacy, /not<\/strong> provide end-to-end encryption/);
 	assert.match(privacy, /Signing out does not erase/);

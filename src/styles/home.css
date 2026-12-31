@@ -274,6 +274,15 @@ p {
 	}
 }
 
+.product-shot {
+	margin-bottom: 56px;
+}
+
+.product-shot img {
+	width: 100%;
+	height: auto;
+}
+
 /* Shared Hero & Section Labels */
 
 .hero {
