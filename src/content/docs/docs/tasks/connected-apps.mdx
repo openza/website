@@ -10,14 +10,14 @@ Openza Tasks works on its own. Connect Todoist or Microsoft To Do only if you wa
 ## How it works
 
 1. Openza reads tasks from the connected app when you sync.
-2. New tasks wait in the **Connected tasks** pane of Inbox. Choose **Add** to bring a task into Openza, **Skip** to hide it, or **Add all to Inbox**.
-3. Added tasks stay linked to the original. Completing or reopening one in Openza updates the original on the next sync.
+2. New tasks wait in **Connected app tasks**, in Inbox. Choose **Add** to bring a task into Openza or **Skip** to hide it. The **Add all** button brings in everything waiting, and you can **Stop** it part way.
+3. Added tasks stay linked to the original. Completing, reopening or renaming one in Openza updates the original on the next sync.
 4. Notes, labels, priority, project, and status you set in Openza stay in Openza.
 
-Start a sync from **Sync > Sync now**. To sync in the background, turn on **Settings > Connected apps > Automatic sync**, which refreshes connected apps every five minutes while Openza Tasks is running.
+Start a sync from **Sync > Sync now**. To sync in the background, turn on **Settings > Sync > Automatic sync**, which refreshes connected apps every five minutes while Openza Tasks is running.
 
-<Aside type="note" title="Date changes">
-If a date changes in the connected app after you set a different one in Openza, Openza asks which date to keep.
+<Aside type="note" title="Dates">
+For tasks that don't repeat, changing the **Date** updates the due date in Todoist, and changing the **Deadline** updates the due date in Microsoft To Do.
 </Aside>
 
 ## Todoist
@@ -29,7 +29,7 @@ If a date changes in the connected app after you set a different one in Openza, 
 4. Select **Sync now**.
 </Steps>
 
-Openza imports Todoist tasks, projects, dates, and priorities. Todoist labels are kept as source information and stay out of your Openza labels.
+Openza imports Todoist tasks, projects, dates, and priorities. P1 becomes **Urgent**, P2 **High**, and everything else **Normal**. Todoist labels are kept as source information and stay out of your Openza labels.
 
 **Rules** let you send new Todoist tasks to a Space by label, or when they have no labels. Sync once so Openza knows your Todoist labels and projects, then select **Add rule**.
 
@@ -45,7 +45,7 @@ Treat the API token like a password. Openza stores it in your desktop keyring.
 3. Return to Openza and select **Sync now**.
 </Steps>
 
-Personal, work, and school Microsoft accounts work. You do not need to register anything with Microsoft yourself. Openza imports your lists and tasks, and Microsoft categories become labels.
+Personal, work, and school Microsoft accounts work. You do not need to register anything with Microsoft yourself. Openza imports your lists and tasks, and Microsoft categories become labels. High, normal and low importance become **High**, **Normal** and **Low**.
 
 ## Disconnect
 

@@ -5,7 +5,7 @@ description: Restore points, backup files, and optional OneDrive backups.
 
 import { Aside } from '@astrojs/starlight/components';
 
-Your tasks live in a local database on your computer. Openza Tasks gives you three layers of protection, all in **Settings > Data and recovery**.
+Your tasks live in a local database on your computer. Openza Tasks gives you three layers of protection, all in **Settings > Backup and restore**.
 
 | Layer | What it protects against | Where it lives |
 | --- | --- | --- |
@@ -15,9 +15,7 @@ Your tasks live in a local database on your computer. Openza Tasks gives you thr
 
 ## Restore points
 
-With **Automatic local restore points** on, Openza creates restore points by itself, for example before an import, a restore, or a database upgrade. Select **Create restore point** to make one now.
-
-From the list you can restore, delete, or export a restore point.
+With **Automatic local restore points** on, Openza saves one a day when you use the app. Select **Create restore point** to save one now.
 
 <Aside type="caution">
 Restore points are kept with the app's data. Uninstalling the app can remove them, so they are not a full backup.
@@ -25,7 +23,7 @@ Restore points are kept with the app's data. Uninstalling the app can remove the
 
 ## Backup files
 
-Select **Export backup file** to save a copy of your database anywhere you like, such as an external drive. Select **Restore from file** to bring one back.
+Select **Export backup file** to save a copy of your tasks anywhere you like, such as an external drive.
 
 ## OneDrive backup
 
@@ -33,12 +31,16 @@ OneDrive backup is optional and off by default.
 
 1. Under **OneDrive backup**, select **Connect / change account** and sign in. This can be a different Microsoft account from the one you use for Microsoft To Do.
 2. Turn on **Automatic OneDrive backup**, or select **Back up now**.
-3. To restore, select **Refresh backups**, choose a backup, and select **Restore selected cloud backup**.
 
-Turn on **Encrypt backups with a passphrase** to encrypt snapshots before they are uploaded. Keep the passphrase safe: an encrypted backup can only be restored with the passphrase used when it was created. Changing the passphrase affects future backups only.
+Turn on **Encrypt backups with a passphrase** to encrypt backups before they are uploaded. Keep the passphrase safe: an encrypted backup can only be opened with the passphrase used when it was made.
 
-## Restoring is safe
+## Restore a backup
 
-Every restore first creates a safety restore point, so you can go back if you picked the wrong backup. Restoring the database does not restore sign-ins to connected apps.
+1. Under **Restore**, pick a backup and select **Restore selected**. For a file you exported, select **Restore from file**.
+2. Check what Openza shows you, then confirm. Anything you changed after that backup is replaced.
 
-To see the files, select **Open data folder**.
+If you use Personal Cloud, disconnect it before you restore.
+
+Openza saves a restore point first, so you can go back if you picked the wrong one. You may need to sign in to your connected apps again.
+
+On a new computer, select **Restore from a backup** on the **Get started** screen.
