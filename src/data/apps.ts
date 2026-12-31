@@ -91,6 +91,11 @@ export const apps: App[] = [
 		downloads: [
 			{ platform: 'Windows', store: 'Microsoft Store', href: microsoftStore('9NNPMN0JSSW5') },
 			{
+				platform: 'Linux',
+				store: 'Snap Store · 64-bit Intel/AMD',
+				href: 'https://snapcraft.io/openza-reader',
+			},
+			{
 				platform: 'Linux (.deb)',
 				store: 'Debian / Ubuntu · 64-bit Intel/AMD',
 				href: readerPackage(
