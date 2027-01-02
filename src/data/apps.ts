@@ -29,11 +29,11 @@ export interface App {
 
 const microsoftStore = (id: string) => `https://apps.microsoft.com/detail/${id}`;
 
-export const tasksLinuxPackageVersion = '2.1.0';
+export const tasksLinuxPackageVersion = '2.2.0';
 const tasksReleaseAsset = (file: string) =>
 	`https://github.com/openza/tasks/releases/download/v${tasksLinuxPackageVersion}/${file}`;
 
-export const readerLinuxPackageVersion = '1.2.1';
+export const readerLinuxPackageVersion = '1.3.0';
 const readerPackage = (path: string) => `https://packages.openza.org/${path}`;
 
 export const apps: App[] = [
